@@ -1,0 +1,84 @@
+/* Tablet: 576px - 991px */
+@media (max-width: 991.98px) {
+  .sorting-tray-panel {
+    padding: 1rem 1rem 1.15rem;
+  }
+
+  .waste-bin-stage {
+    height: clamp(122px, 22vw, 168px);
+  }
+}
+
+/* Mobile: below 576px */
+@media (max-width: 575.98px) {
+  .home-hero {
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .home-hero__title {
+    font-size: 1.72rem;
+    margin-top: 0.65rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .home-hero__desc {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .waste-bins-grid {
+    margin-top: 1rem;
+  }
+
+  .waste-bin-card {
+    padding: 0.72rem 0.5rem 0.72rem;
+  }
+
+  .waste-bin-stage {
+    height: 112px;
+    margin-bottom: 0.45rem;
+  }
+
+  .waste-bin-badge {
+    font-size: 0.64rem;
+    padding: 0.16rem 0.48rem;
+  }
+
+  .waste-bin-title {
+    font-size: 0.86rem;
+  }
+
+  .waste-bin-desc {
+    font-size: 0.7rem;
+  }
+
+  .sorting-tray-panel {
+    margin-top: 1rem;
+    padding: 0.9rem 0.8rem 1rem;
+    border-radius: var(--precure-radius-md);
+  }
+
+  .sorting-progress-wrap {
+    min-width: 100%;
+  }
+
+  .waste-item-card {
+    min-height: 142px;
+    padding: 0.65rem 0.45rem 0.6rem;
+  }
+
+  .waste-item-thumb-wrap {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0.4rem;
+  }
+
+  .waste-item-name {
+    font-size: 0.8rem;
+  }
+
+  .waste-item-desc {
+    font-size: 0.68rem;
+  }
+}

@@ -1,0 +1,95 @@
+.precure-navbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--precure-border);
+  min-height: 66px;
+  z-index: 1030;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.precure-navbar.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.precure-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.precure-brand__logo {
+  height: 90px;
+  width: 100%;
+}
+
+.precure-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.precure-brand__title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--precure-navy);
+}
+
+.precure-brand__sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--precure-text-muted);
+  letter-spacing: 0.01em;
+}
+
+.precure-nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--precure-text-muted);
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.precure-nav-link:hover {
+  color: var(--precure-navy);
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+.precure-nav-link.active {
+  color: var(--precure-green) !important;
+  background-color: rgba(22, 163, 74, 0.09);
+}
+
+.precure-nav-cta {
+  background-color: var(--precure-navy);
+  color: #ffffff !important;
+  border: 1px solid var(--precure-navy);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.48rem 1.15rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.precure-nav-cta:hover {
+  background-color: #1f2937;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.16);
+}
+
+.navbar-toggler.precure-toggler {
+  border: 1px solid var(--precure-border);
+  border-radius: 10px;
+  padding: 0.4rem 0.55rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.navbar-toggler.precure-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.2);
+}

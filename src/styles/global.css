@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--precure-font-sans);
+  background-color: var(--precure-bg);
+  color: var(--precure-text);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Activate custom cursor only on fine-pointer desktop when motion is allowed */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+.precure-main {
+  min-height: calc(100vh - 140px);
+}
+
+/* Section Heading */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--precure-green);
+  background-color: rgba(22, 163, 74, 0.09);
+  border: 1px solid rgba(22, 163, 74, 0.18);
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--precure-navy);
+}
+
+.section-subtitle {
+  color: var(--precure-text-muted);
+  max-width: 640px;
+}
+
+/* Subtle section cards */
+.precure-surface-card {
+  background-color: var(--precure-surface);
+  border: 1px solid var(--precure-border);
+  border-radius: var(--precure-radius-md);
+  box-shadow: var(--precure-shadow-sm);
+  transition: transform 0.25s var(--precure-ease), box-shadow 0.25s var(--precure-ease);
+}
+
+.precure-surface-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--precure-shadow-md);
+}
+
+/* CTA Section */
+.precure-cta-band {
+  background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 55%, #f8fafc 100%);
+  border-top: 1px solid var(--precure-border);
+  border-bottom: 1px solid var(--precure-border);
+}
+
+/* Footer */
+.precure-footer {
+  background-color: var(--precure-navy);
+  color: #cbd5e1;
+}
+
+.precure-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.precure-footer a:hover {
+  color: #ffffff;
+}
+
+/* Custom Branded Cursor (Desktop fine pointer only) */
+.precure-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.2s var(--precure-ease), height 0.2s var(--precure-ease),
+    background-color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.precure-cursor__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(
+    var(--precure-green) 0deg 95deg,
+    var(--precure-blue) 95deg 190deg,
+    var(--precure-red) 190deg 280deg,
+    var(--precure-navy) 280deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: transform 0.22s var(--precure-ease);
+}
+
+.precure-cursor__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--precure-navy);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.precure-cursor--link {
+  width: 34px;
+  height: 34px;
+  background-color: rgba(2, 132, 199, 0.08);
+}
+
+.precure-cursor--item {
+  width: 38px;
+  height: 38px;
+  background-color: rgba(22, 163, 74, 0.1);
+}
+
+.precure-cursor--item .precure-cursor__dot {
+  transform: scale(1.4);
+  background-color: var(--precure-green);
+}
+
+.precure-cursor--dragging {
+  width: 28px;
+  height: 28px;
+  background-color: rgba(22, 163, 74, 0.18);
+}
+
+.precure-cursor--dragging .precure-cursor__ring {
+  transform: scale(0.9) rotate(45deg);
+}
+
+.precure-cursor--bin {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(2, 132, 199, 0.12);
+}
+
+.precure-cursor--bin .precure-cursor__ring {
+  transform: scale(1.06);
+}
+
+.precure-cursor--hidden {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .precure-cursor {
+    display: none !important;
+  }
+}
