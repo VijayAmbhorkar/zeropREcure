@@ -36,6 +36,7 @@ export default function WhereWasteGoes() {
       <section className="py-5">
         <div className="container py-3">
           <SectionHeading
+            as="h1"
             eyebrow="Transparent Waste Tech"
             title="Where Your Waste Goes"
             subtitle="Every bin connects to a dedicated recovery or safe-treatment pathway once separated cleanly at source."

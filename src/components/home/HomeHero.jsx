@@ -181,7 +181,9 @@ export default function HomeHero() {
   );
 
   const scrollToNextSection = useCallback((event) => {
-    const target = document.getElementById("how-it-works");
+    const target =
+      document.getElementById("waste-journey") ||
+      document.getElementById("how-it-works");
     if (target) {
       event.preventDefault();
       target.scrollIntoView({ behavior: "smooth" });
@@ -228,7 +230,7 @@ export default function HomeHero() {
             </span>
 
             <a
-              // href="#how-it-works"
+              href="#waste-journey"
               onClick={scrollToNextSection}
               className="home-hero__skip-link"
               data-cursor="link"

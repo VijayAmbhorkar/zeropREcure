@@ -8,9 +8,9 @@ import "./styles/navbar.css";
 import "./styles/home-hero.css";
 import "./styles/waste-bins.css";
 import "./styles/sorting-tray.css";
+import "./styles/truckJourney.css";
 import "./styles/responsive.css";
 import App from "./App.jsx";
-import reportWebVitals from "./reportWebVitals";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -18,5 +18,3 @@ root.render(
     <App />
   </React.StrictMode>
 );
-
-reportWebVitals();

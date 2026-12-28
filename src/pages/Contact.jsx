@@ -13,6 +13,7 @@ export default function Contact() {
       <section className="py-5">
         <div className="container py-3">
           <SectionHeading
+            as="h1"
             eyebrow="Get in Touch"
             title="Partner With ZeroPrecure"
             subtitle="Reach out to collaborate on residential waste awareness programs, campus drives, or transparent segregation initiatives."

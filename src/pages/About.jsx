@@ -13,6 +13,7 @@ export default function About() {
       <section className="py-5">
         <div className="container py-3">
           <SectionHeading
+            as="h1"
             eyebrow="Our Mission"
             title="About ZeroPrecure (pREcure)"
             subtitle="Building practical waste segregation habits and transparent tracking systems for cleaner neighborhoods and safer material recovery."

@@ -8,8 +8,8 @@ export const NAV_LINKS = [
 
 export const BRAND_INFO = {
   name: "ZeroPrecure",
-  // shortName: "pREcure",
-  // tagline: "Transparent Waste Tech",
+  shortName: "pREcure",
+  tagline: "Transparent Waste Tech",
   ctaLabel: "Track Waste",
   ctaPath: "/where-waste-goes",
 };

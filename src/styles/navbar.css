@@ -5,7 +5,9 @@
   border-bottom: 1px solid var(--precure-border);
   min-height: 66px;
   z-index: 1030;
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .precure-navbar.is-scrolled {
@@ -52,7 +54,9 @@
   color: var(--precure-text-muted);
   padding: 0.45rem 0.85rem !important;
   border-radius: 999px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .precure-nav-link:hover {
@@ -73,7 +77,10 @@
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0.48rem 1.15rem;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .precure-nav-cta:hover {
@@ -92,4 +99,22 @@
 
 .navbar-toggler.precure-toggler:focus {
   box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .precure-brand__logo {
+    height: 80px;
+  }
+}
+
+@media (max-width: 991px) {
+  .precure-brand__logo {
+    height: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .precure-brand__logo {
+    height: 55px;
+  }
 }

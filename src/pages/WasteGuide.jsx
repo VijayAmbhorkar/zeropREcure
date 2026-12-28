@@ -14,6 +14,7 @@ export default function WasteGuide() {
       <section className="py-5">
         <div className="container py-3">
           <SectionHeading
+            as="h1"
             eyebrow="Sorting Reference"
             title="pREcure Waste Segregation Guide"
             subtitle="Use these four color-coded categories as a daily reference for responsible household and community waste sorting."

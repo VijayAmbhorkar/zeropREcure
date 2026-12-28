@@ -1,8 +1,8 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import App from "./App.jsx";
 
 beforeAll(() => {
-  window.scrollTo = jest.fn();
+  window.scrollTo = vi.fn();
   window.matchMedia =
     window.matchMedia ||
     function () {
@@ -12,6 +12,19 @@ beforeAll(() => {
         removeEventListener: () => {},
       };
     };
+
+  if (!window.IntersectionObserver) {
+    window.IntersectionObserver = class IntersectionObserver {
+      constructor(callback) {
+        this.callback = callback;
+      }
+      observe(target) {
+        this.callback([{ isIntersecting: true, intersectionRatio: 1, target }]);
+      }
+      unobserve() {}
+      disconnect() {}
+    };
+  }
 });
 
 test("renders ZeroPrecure hero heading, official logo, and all four bins", () => {
@@ -64,6 +77,34 @@ test("supports tap-to-sort, rejects wrong bin, completes all items, and resets",
   // Reset works
   fireEvent.click(screen.getByRole("button", { name: /Reset Sorting/i }));
   expect(screen.getByText(/Sorted: 0 \/ 6/i)).toBeInTheDocument();
+});
+
+test("renders all four waste journeys with trucks, steps, replay, and Know More links", () => {
+  const { container } = render(<App />);
+  const journeyRoot = container.querySelector("#waste-journey");
+  expect(journeyRoot).toBeInTheDocument();
+
+  const journeyScope = within(journeyRoot);
+  expect(journeyScope.getByRole("heading", { name: /^Wet Waste$/i })).toBeInTheDocument();
+  expect(journeyScope.getByRole("heading", { name: /^Dry Waste$/i })).toBeInTheDocument();
+  expect(journeyScope.getByRole("heading", { name: /^Sanitary Waste$/i })).toBeInTheDocument();
+  expect(journeyScope.getByRole("heading", { name: /^General Waste$/i })).toBeInTheDocument();
+
+  expect(journeyScope.getByAltText(/green garbage collection truck/i)).toBeInTheDocument();
+  expect(journeyScope.getByAltText(/blue garbage collection truck/i)).toBeInTheDocument();
+  expect(journeyScope.getByAltText(/red garbage collection truck/i)).toBeInTheDocument();
+  expect(journeyScope.getByAltText(/black garbage collection truck/i)).toBeInTheDocument();
+
+  const replayButtons = journeyScope.getAllByRole("button", { name: /Replay Animation/i });
+  expect(replayButtons).toHaveLength(4);
+  fireEvent.click(replayButtons[0]);
+
+  const knowMoreLinks = journeyScope.getAllByRole("link", { name: /Know More/i });
+  expect(knowMoreLinks).toHaveLength(4);
+  expect(knowMoreLinks[0]).toHaveAttribute("href", "/where-waste-goes?stream=wet");
+  expect(knowMoreLinks[1]).toHaveAttribute("href", "/where-waste-goes?stream=dry");
+  expect(knowMoreLinks[2]).toHaveAttribute("href", "/where-waste-goes?stream=sanitary");
+  expect(knowMoreLinks[3]).toHaveAttribute("href", "/where-waste-goes?stream=general");
 });
 
 test("navigates across all primary routes", () => {

@@ -1,0 +1,621 @@
+/* Waste Journey / Waste Transparency Scroll Experience */
+
+.pj-stack-section {
+  position: relative;
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(22, 163, 74, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 88% 45%, rgba(2, 132, 199, 0.05) 0%, transparent 42%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 48%, #f8fafc 100%);
+  border-top: 1px solid var(--precure-border);
+  overflow-x: clip;
+}
+
+.pj-intro {
+  max-width: 720px;
+  margin-bottom: 1.5rem;
+}
+
+.pj-intro__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  color: var(--precure-green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  margin-bottom: 0.75rem;
+}
+
+.pj-intro__heading {
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #0f172a;
+  margin-bottom: 0.55rem;
+}
+
+.pj-intro__subtitle {
+  font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+  color: var(--precure-text-muted);
+  margin-bottom: 0;
+}
+
+/* Sticky 4-Color Scroll Progress Indicator (stays below sticky navbar z-index 1030) */
+.pj-progress-bar-wrap {
+  position: sticky;
+  top: 72px;
+  z-index: 1010;
+  padding-block: 0.5rem;
+  margin-bottom: 1.5rem;
+  pointer-events: none;
+}
+
+.pj-progress-shell {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--precure-border);
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pj-progress-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.pj-progress-segment {
+  height: 4px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.pj-progress-segment.is-filled {
+  background-color: var(--segment-color, var(--precure-green));
+}
+
+.pj-progress-segment.is-current {
+  transform: scaleY(1.35);
+}
+
+.pj-progress-pills {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pj-progress-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pj-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  flex: 1 0 auto;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--precure-text-muted);
+  white-space: nowrap;
+  min-height: 32px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pj-progress-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--pill-accent, var(--precure-green));
+}
+
+.pj-progress-pill:hover {
+  color: #0f172a;
+  background-color: #f1f5f9;
+}
+
+.pj-progress-pill.is-active {
+  color: #0f172a;
+  background-color: #f8fafc;
+  border-color: var(--pill-accent, var(--precure-green));
+  font-weight: 700;
+}
+
+/* Individual Waste Stream Section */
+.pj-journeys-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.pj-journey-block {
+  scroll-margin-top: 150px;
+}
+
+.pj-journey-panel {
+  background-color: #ffffff;
+  border: 1px solid var(--precure-border);
+  border-radius: 24px;
+  padding: clamp(1.25rem, 2.8vw, 2rem);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.pj-journey-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--journey-accent, #16a34a),
+    rgba(255, 255, 255, 0.4)
+  );
+}
+
+.pj-journey-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.pj-stream-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--journey-accent, #16a34a);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+.pj-stream-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.pj-journey-title {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Required 3D Choreography */
+.pj-stage-3d {
+  perspective: 1400px;
+}
+
+.pj-card-3d {
+  transform-style: preserve-3d;
+  transform: translate3d(-72px, 0, -80px) rotateY(10deg);
+  opacity: 0;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--pj-delay, 0ms),
+    opacity 0.5s ease var(--pj-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.pj-card-3d.is-visible {
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  opacity: 1;
+}
+
+.pj-tilt-surface {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pj-tilt-surface.is-tilting {
+  transition: transform 0.08s ease-out;
+}
+
+/* Truck Stage */
+.pj-truck-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.5rem 1.25rem;
+}
+
+.pj-truck-entrance {
+  width: 100%;
+}
+
+.pj-truck-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  padding: 0.75rem 0.5rem 1.35rem;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    var(--journey-soft, rgba(22, 163, 74, 0.08)) 0%,
+    #f8fafc 72%
+  );
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.pj-truck-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: clamp(170px, 21vw, 240px);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pj-truck-ground-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0.9rem;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.24) 0%,
+    rgba(15, 23, 42, 0.08) 55%,
+    transparent 78%
+  );
+  filter: blur(4px);
+  z-index: 1;
+}
+
+.pj-truck-reflection {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0.55rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+.pj-truck-connector {
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: center;
+  color: var(--journey-accent, #16a34a);
+  font-size: 1.35rem;
+  z-index: 3;
+}
+
+.pj-truck-connector__line {
+  width: 14px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 999px;
+  opacity: 0.65;
+}
+
+/* Process Step Cards */
+.pj-steps-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.pj-step-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.pj-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  background-color: #f8fafc;
+  border: 1px solid var(--precure-border);
+  border-radius: 16px;
+  padding: 0.85rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pj-step-card:hover {
+    background-color: #ffffff;
+    border-color: var(--step-accent, var(--precure-green));
+    transform: translateY(-4px) translateZ(10px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+  }
+}
+
+.pj-step-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.pj-step-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--step-accent, var(--precure-green));
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-top: 0.1rem;
+}
+
+.pj-step-card__text {
+  min-width: 0;
+}
+
+.pj-step-card__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+  margin-bottom: 0.22rem;
+}
+
+.pj-step-card__caption {
+  font-size: 0.78rem;
+  color: var(--precure-text-muted);
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pj-step-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.pj-step-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pj-step-arrow {
+  align-items: center;
+  justify-content: center;
+  color: var(--journey-accent, #16a34a);
+  font-size: 1rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.pj-media-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  text-align: center;
+  color: var(--precure-text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background-color: #f1f5f9;
+}
+
+.pj-media-fallback--truck {
+  height: clamp(170px, 21vw, 240px);
+  border-radius: 14px;
+}
+
+/* Bottom Action Bar */
+.pj-action-bar {
+  margin-top: 1.4rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--precure-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.pj-route-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--journey-soft, rgba(22, 163, 74, 0.08));
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.pj-route-status__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--journey-accent, #16a34a);
+}
+
+.pj-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pj-replay-btn {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1f2937;
+  background-color: #f8fafc;
+  border: 1px solid var(--precure-border);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pj-replay-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.pj-know-more-btn {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--journey-accent, #16a34a);
+  border: 1px solid var(--journey-accent, #16a34a);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.pj-know-more-btn:hover,
+.pj-know-more-btn:focus-visible {
+  color: #ffffff;
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+
+/* Mobile & Tablet Swipe Rail (< 992px) */
+@media (max-width: 991.98px) {
+  .pj-progress-bar-wrap {
+    top: 66px;
+  }
+
+  .pj-steps-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pj-step-slot {
+    flex: 0 0 78%;
+    min-width: 240px;
+    max-width: 300px;
+    scroll-snap-align: start;
+  }
+
+  .pj-truck-img {
+    height: clamp(160px, 38vw, 220px);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pj-progress-shell {
+    border-radius: 16px;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .pj-journey-panel {
+    border-radius: 18px;
+    padding: 1rem 0.9rem 1.1rem;
+  }
+
+  .pj-step-slot {
+    flex: 0 0 84%;
+    min-width: 228px;
+  }
+
+  .pj-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pj-action-buttons {
+    justify-content: space-between;
+  }
+
+  .pj-replay-btn,
+  .pj-know-more-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .pj-card-3d,
+  .pj-card-3d.is-visible {
+    transform: none;
+    opacity: 1;
+    transition: none;
+    will-change: auto;
+  }
+
+  .pj-tilt-surface,
+  .pj-step-card,
+  .pj-progress-segment,
+  .pj-replay-btn,
+  .pj-know-more-btn {
+    transform: none;
+    transition: none;
+  }
+}

@@ -42,7 +42,7 @@ export default function SortingCompletion({
           Reset Sorting
         </button>
         <a
-          // href="#how-it-works"
+          href="#waste-journey"
           onClick={onContinue}
           className="btn btn-success rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
           data-cursor="link"
