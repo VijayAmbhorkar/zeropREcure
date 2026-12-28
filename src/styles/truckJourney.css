@@ -542,7 +542,7 @@
 }
 
 /* Mobile & Tablet Swipe Rail (< 992px) */
-@media (max-width: 991.98px) {
+@media (max-width: 991px) {
   .pj-progress-bar-wrap {
     top: 66px;
   }
@@ -568,7 +568,7 @@
   }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 576px) {
   .pj-progress-shell {
     border-radius: 16px;
     padding: 0.4rem 0.6rem;
