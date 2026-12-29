@@ -15,6 +15,11 @@ const Contact = lazy(() => import("./pages/Contact"));
 export default function App() {
   const [appReady, setAppReady] = useState(false);
 
+  // Sync HTML boot preloader with React readiness so no flash or blank screen occurs
+  useEffect(() => {
+    document.documentElement.classList.toggle("app-booted", appReady);
+  }, [appReady]);
+
   useEffect(() => {
     let isMounted = true;
 
@@ -34,7 +39,6 @@ export default function App() {
       }
     };
 
-    // Wait for both page resources and fonts before hiding the preloader
     const waitForApp = async () => {
       if (!navigator.onLine) {
         if (isMounted) setAppReady(false);
@@ -45,7 +49,7 @@ export default function App() {
         document.readyState === "complete"
           ? Promise.resolve()
           : new Promise((resolve) =>
-              window.addEventListener("load", resolve, { once: true })
+              window.addEventListener("load", resolve, { once: true }),
             );
 
       const fontsPromise =

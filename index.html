@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -28,8 +28,14 @@
       content="Explore responsible waste segregation and recovery awareness with pREcure, a Zero Waste India Management (MH) Pvt Ltd initiative."
     />
     <meta property="og:url" content="https://REPLACE_WITH_DOMAIN/" />
-    <meta property="og:image" content="https://REPLACE_WITH_DOMAIN/company-logo.webp" />
-    <meta name="twitter:image" content="https://REPLACE_WITH_DOMAIN/company-logo.webp" />
+    <meta
+      property="og:image"
+      content="https://REPLACE_WITH_DOMAIN/company-logo.webp"
+    />
+    <meta
+      name="twitter:image"
+      content="https://REPLACE_WITH_DOMAIN/company-logo.webp"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://REPLACE_WITH_DOMAIN/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,6 +62,39 @@
         font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
         font-weight: 700;
         font-synthesis-weight: none;
+      }
+      #boot-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+      .boot-spinner {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 4px solid #e5e7eb;
+        border-top-color: #16a34a;
+        border-right-color: #0284c7;
+        border-bottom-color: #dc2626;
+        border-left-color: #1f2937;
+        animation: bootSpin 0.8s linear infinite;
+      }
+      @keyframes bootSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      html.app-booted #boot-preloader {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
       }
     </style>
     <script type="application/ld+json">
@@ -104,6 +143,9 @@
     </script>
   </head>
   <body>
+    <div id="boot-preloader" aria-hidden="true">
+      <div class="boot-spinner"></div>
+    </div>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
