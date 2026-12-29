@@ -27,8 +27,15 @@ export default function WasteGuide() {
                   <img
                     src={bin.image}
                     alt={bin.imageAlt}
+                    width="864"
+                    height="1152"
                     loading="lazy"
-                    style={{ width: "86px", height: "130px", objectFit: "contain" }}
+                    style={{
+                      width: "86px",
+                      height: "auto",
+                      maxHeight: "130px",
+                      objectFit: "contain",
+                    }}
                   />
                   <div>
                     <span

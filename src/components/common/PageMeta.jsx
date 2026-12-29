@@ -15,7 +15,21 @@ function upsertMeta(selector, attributes) {
   }
 }
 
-export default function PageMeta({ title, description }) {
+function upsertLink(rel, href) {
+  let element = document.head.querySelector(`link[rel="${rel}"]`);
+  if (!element) {
+    element = document.createElement("link");
+    element.setAttribute("rel", rel);
+    document.head.appendChild(element);
+  }
+  element.setAttribute("href", href);
+}
+
+export default function PageMeta({
+  title,
+  description,
+  robots = "index,follow",
+}) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -23,6 +37,10 @@ export default function PageMeta({ title, description }) {
       document.title = title;
       upsertMeta('meta[property="og:title"]', {
         property: "og:title",
+        content: title,
+      });
+      upsertMeta('meta[name="twitter:title"]', {
+        name: "twitter:title",
         content: title,
       });
     }
@@ -36,17 +54,31 @@ export default function PageMeta({ title, description }) {
         property: "og:description",
         content: description,
       });
+      upsertMeta('meta[name="twitter:description"]', {
+        name: "twitter:description",
+        content: description,
+      });
     }
 
     const canonicalUrl = `${window.location.origin}${pathname}`;
-    let canonical = document.head.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", canonicalUrl);
-  }, [title, description, pathname]);
+    upsertLink("canonical", canonicalUrl);
+    upsertMeta('meta[property="og:url"]', {
+      property: "og:url",
+      content: canonicalUrl,
+    });
+    upsertMeta('meta[property="og:image"]', {
+      property: "og:image",
+      content: `${window.location.origin}/company-logo.webp`,
+    });
+    upsertMeta('meta[name="twitter:image"]', {
+      name: "twitter:image",
+      content: `${window.location.origin}/company-logo.webp`,
+    });
+    upsertMeta('meta[name="robots"]', {
+      name: "robots",
+      content: robots,
+    });
+  }, [title, description, pathname, robots]);
 
   return null;
 }

@@ -4,7 +4,7 @@ import { TRUCK_JOURNEYS } from "../../data/truckJourneysData";
 import TruckJourneySection from "./TruckJourneySection";
 
 export default function JourneysStack() {
-  const [activeStreamId, setActiveStreamId] = useState(TRUCK_JOURNEYS[0].id);
+  const [, setActiveStreamId] = useState(TRUCK_JOURNEYS[0].id);
   const sectionRefs = useRef({});
 
   const registerSection = useCallback((id, node) => {
@@ -47,13 +47,6 @@ export default function JourneysStack() {
     nodes.forEach((node) => observer.observe(node));
 
     return () => observer.disconnect();
-  }, []);
-
-  const handleSelectStream = useCallback((streamId) => {
-    const target = sectionRefs.current[streamId];
-    if (!target) return;
-    setActiveStreamId(streamId);
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   return (

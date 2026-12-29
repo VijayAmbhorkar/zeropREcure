@@ -1,4 +1,9 @@
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  within,
+} from "@testing-library/react";
 import App from "./App.jsx";
 
 beforeAll(() => {
@@ -27,8 +32,12 @@ beforeAll(() => {
   }
 });
 
-test("renders ZeroPrecure hero heading, official logo, and all four bins", () => {
-  render(<App />);
+function renderApp() {
+  return render(<App />);
+}
+
+test("renders ZeroPrecure hero heading, official logo, and all four bins", async () => {
+  await renderApp();
   expect(
     screen.getByRole("heading", { name: /Know Where Your Waste Goes/i })
   ).toBeInTheDocument();
@@ -39,8 +48,8 @@ test("renders ZeroPrecure hero heading, official logo, and all four bins", () =>
   expect(screen.getByRole("button", { name: /General Waste bin/i })).toBeInTheDocument();
 });
 
-test("supports tap-to-sort, rejects wrong bin, completes all items, and resets", () => {
-  render(<App />);
+test("supports tap-to-sort, rejects wrong bin, completes all items, and resets", async () => {
+  await renderApp();
 
   // Select Banana Peel and tap wrong bin (Dry Waste)
   const bananaCard = screen.getByRole("button", { name: /Banana Peel/i });
@@ -79,8 +88,8 @@ test("supports tap-to-sort, rejects wrong bin, completes all items, and resets",
   expect(screen.getByText(/Sorted: 0 \/ 6/i)).toBeInTheDocument();
 });
 
-test("renders all four waste journeys with trucks, steps, replay, and Know More links", () => {
-  const { container } = render(<App />);
+test("renders all four waste journeys with trucks, steps, and Know More links", async () => {
+  const { container } = await renderApp();
   const journeyRoot = container.querySelector("#waste-journey");
   expect(journeyRoot).toBeInTheDocument();
 
@@ -95,10 +104,6 @@ test("renders all four waste journeys with trucks, steps, replay, and Know More 
   expect(journeyScope.getByAltText(/red garbage collection truck/i)).toBeInTheDocument();
   expect(journeyScope.getByAltText(/black garbage collection truck/i)).toBeInTheDocument();
 
-  const replayButtons = journeyScope.getAllByRole("button", { name: /Replay Animation/i });
-  expect(replayButtons).toHaveLength(4);
-  fireEvent.click(replayButtons[0]);
-
   const knowMoreLinks = journeyScope.getAllByRole("link", { name: /Know More/i });
   expect(knowMoreLinks).toHaveLength(4);
   expect(knowMoreLinks[0]).toHaveAttribute("href", "/where-waste-goes?stream=wet");
@@ -107,26 +112,87 @@ test("renders all four waste journeys with trucks, steps, replay, and Know More 
   expect(knowMoreLinks[3]).toHaveAttribute("href", "/where-waste-goes?stream=general");
 });
 
-test("navigates across all primary routes", () => {
-  render(<App />);
+test("renders interactive MRF Waste Transformation section with 4 streams, hotspots, and output CTA", async () => {
+  const { container } = await renderApp();
+  const mrfRoot = container.querySelector("#mrf-transformation");
+  expect(mrfRoot).toBeInTheDocument();
+
+  const mrfScope = within(mrfRoot);
+  expect(
+    mrfScope.getByRole("heading", { name: /Inside the MRF: Where Waste Becomes Resources/i })
+  ).toBeInTheDocument();
+
+  // Default stream is Wet / Organic Waste
+  expect(mrfScope.getByAltText(/pREcure green wet waste collection truck/i)).toBeInTheDocument();
+  expect(mrfScope.getByRole("link", { name: /Explore the Full Process/i })).toHaveAttribute(
+    "href",
+    "/where-waste-goes?stream=wet"
+  );
+
+  // Switch to Dry / Recyclable Waste
+  fireEvent.click(mrfScope.getByRole("tab", { name: /Dry \/ Recyclable Waste/i }));
+  expect(mrfScope.getByAltText(/pREcure blue dry waste collection truck/i)).toBeInTheDocument();
+  expect(mrfScope.getByRole("link", { name: /Explore the Full Process/i })).toHaveAttribute(
+    "href",
+    "/where-waste-goes?stream=dry"
+  );
+
+  // Interact with hotspot 04 (Magnetic & Optical Separation)
+  fireEvent.click(mrfScope.getByRole("button", { name: /Stage 04: Magnetic & Optical Separation/i }));
+  expect(
+    mrfScope.getByRole("heading", { name: /Magnetic & Optical Separation/i })
+  ).toBeInTheDocument();
+
+  // Switch to Sanitary Waste (isolated treatment)
+  fireEvent.click(mrfScope.getByRole("tab", { name: /Sanitary Waste/i }));
+  expect(mrfScope.getByAltText(/pREcure red sanitary waste collection truck/i)).toBeInTheDocument();
+  expect(mrfScope.getByRole("link", { name: /Explore the Full Process/i })).toHaveAttribute(
+    "href",
+    "/where-waste-goes?stream=sanitary"
+  );
+
+  // Switch to General / Special Care Waste
+  fireEvent.click(mrfScope.getByRole("tab", { name: /General \/ Special Care Waste/i }));
+  expect(mrfScope.getByAltText(/pREcure black general waste collection truck/i)).toBeInTheDocument();
+  expect(mrfScope.getByRole("link", { name: /Explore the Full Process/i })).toHaveAttribute(
+    "href",
+    "/where-waste-goes?stream=general"
+  );
+});
+
+test("navigates across all primary routes", async () => {
+  await renderApp();
 
   fireEvent.click(screen.getAllByRole("link", { name: /^Waste Guide$/i })[0]);
   expect(
-    screen.getByRole("heading", { name: /pREcure Waste Segregation Guide/i })
+    await screen.findByRole("heading", { name: /pREcure Waste Segregation Guide/i })
   ).toBeInTheDocument();
 
   fireEvent.click(screen.getAllByRole("link", { name: /^Where Waste Goes$/i })[0]);
   expect(
-    screen.getByRole("heading", { name: /Where Your Waste Goes/i })
+    await screen.findByRole("heading", { name: /Where Your Waste Goes/i })
   ).toBeInTheDocument();
 
   fireEvent.click(screen.getAllByRole("link", { name: /^About pREcure$/i })[0]);
   expect(
-    screen.getByRole("heading", { name: /About ZeroPrecure/i })
+    await screen.findByRole("heading", { name: /About ZeroPrecure/i })
   ).toBeInTheDocument();
 
   fireEvent.click(screen.getAllByRole("link", { name: /^Contact$/i })[0]);
   expect(
-    screen.getByRole("heading", { name: /Partner With ZeroPrecure/i })
+    await screen.findByRole("heading", { name: /Partner With ZeroPrecure/i })
   ).toBeInTheDocument();
+});
+
+test("redirects unknown client routes to home", async () => {
+  const originalPath = window.location.pathname;
+  window.history.pushState({}, "", "/missing-route");
+  await renderApp();
+
+  expect(
+    await screen.findByRole("heading", { name: /Know Where Your Waste Goes/i })
+  ).toBeInTheDocument();
+  expect(window.location.pathname).toBe("/");
+
+  window.history.replaceState({}, "", originalPath);
 });

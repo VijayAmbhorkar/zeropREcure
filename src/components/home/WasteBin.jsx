@@ -43,12 +43,20 @@ export default function WasteBin({
           <img
             src={bin.image}
             alt=""
+            width="864"
+            height="1152"
+            loading="eager"
+            fetchPriority="high"
             className="waste-bin-img-layer waste-bin-img-layer--body"
             draggable={false}
           />
           <img
             src={bin.image}
             alt={bin.imageAlt}
+            width="864"
+            height="1152"
+            loading="eager"
+            fetchPriority="high"
             className="waste-bin-img-layer waste-bin-img-layer--lid"
             draggable={false}
           />

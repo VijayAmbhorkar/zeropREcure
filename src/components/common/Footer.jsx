@@ -16,6 +16,8 @@ export default function Footer() {
                 alt="ZeroPrecure pREcure logo"
                 width="34"
                 height="34"
+                loading="lazy"
+                decoding="async"
                 className="bg-white rounded-circle p-1"
                 style={{ objectFit: "contain" }}
               />

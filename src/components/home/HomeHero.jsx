@@ -274,7 +274,7 @@ export default function HomeHero() {
       {/* Floating drag ghost for desktop pointer dragging */}
       {draggingItem && (
         <div ref={ghostRef} className="waste-drag-ghost" aria-hidden="true">
-          <img src={draggingItem.image} alt="" />
+          <img src={draggingItem.image} alt="" width="240" height="240" />
           <span>{draggingItem.name}</span>
         </div>
       )}

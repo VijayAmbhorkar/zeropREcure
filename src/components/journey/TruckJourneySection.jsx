@@ -6,7 +6,7 @@ import JourneyStepCard from "./JourneyStepCard";
 const STEP_DELAYS_MS = [180, 360, 540];
 
 export default function TruckJourneySection({ journey, onRegisterSection }) {
-  const { ref: visibilityRef, isVisible, replay } = useInViewOnce({
+  const { ref: visibilityRef, isVisible } = useInViewOnce({
     threshold: 0.2,
   });
 
@@ -125,6 +125,8 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
                       <img
                         src={journey.truckImage}
                         alt={journey.truckAlt}
+                        width="568"
+                        height="336"
                         loading="lazy"
                         decoding="async"
                         className="pj-truck-img"

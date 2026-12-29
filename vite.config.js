@@ -9,7 +9,19 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
+    assetsDir: "assets",
     sourcemap: false,
+    minify: "esbuild",
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("react") || id.includes("scheduler")) return "vendor-react";
+          if (id.includes("bootstrap")) return "vendor-bootstrap";
+          return "vendor";
+        },
+      },
+    },
   },
   test: {
     globals: true,

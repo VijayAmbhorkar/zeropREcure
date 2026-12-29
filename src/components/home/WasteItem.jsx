@@ -54,6 +54,8 @@ export default function WasteItem({
           className="waste-item-thumb"
           width="72"
           height="72"
+          loading="eager"
+          fetchPriority="high"
           draggable={false}
         />
       </div>

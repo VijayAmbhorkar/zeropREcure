@@ -39,6 +39,8 @@ export default function JourneyStepCard({
             <img
               src={step.image}
               alt={step.alt}
+              width="640"
+              height="360"
               loading="lazy"
               decoding="async"
               className="pj-step-card__img"

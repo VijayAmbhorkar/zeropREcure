@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
@@ -8,11 +6,25 @@ html {
 body {
   margin: 0;
   font-family: var(--precure-font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  font-synthesis-weight: none;
   background-color: var(--precure-bg);
   color: var(--precure-text);
   line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--precure-font-sans);
+  font-weight: 700;
+  font-synthesis-weight: none;
 }
 
 
@@ -28,6 +40,68 @@ body {
 
 .precure-main {
   min-height: calc(100vh - 140px);
+}
+
+.live-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(248, 250, 252, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.live-preloader__content {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(100%, 360px);
+}
+
+.live-preloader__video {
+  display: block;
+  width: min(70vw, 260px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.live-preloader__spinner {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border: 4px solid transparent;
+  border-top-color: var(--precure-green);
+  border-right-color: var(--precure-blue);
+  border-bottom-color: var(--precure-red);
+  border-left-color: var(--precure-navy);
+  border-radius: 50%;
+  animation: precure-loader-spin 1.2s linear infinite;
+}
+
+.live-preloader--compact {
+  position: relative;
+  inset: auto;
+  min-height: 220px;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.live-preloader--compact .live-preloader__video {
+  width: 100px;
+}
+
+@keyframes precure-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-preloader__spinner {
+    animation: none;
+  }
 }
 
 /* Section Heading */

@@ -35,6 +35,8 @@ export default function Navbar() {
               className="precure-brand__logo"
               width="36"
               height="36"
+              loading="eager"
+              fetchPriority="high"
             />
             {/* <span className="precure-brand__text">
               <span className="precure-brand__title">
