@@ -1,9 +1,5 @@
 /* Tablet: 576px - 991px */
 @media (max-width: 991px) {
-  .sorting-tray-panel {
-    padding: 1rem 1rem 1.15rem;
-  }
-
   .waste-bin-stage {
     height: clamp(122px, 22vw, 168px);
   }
@@ -12,8 +8,7 @@
 /* Mobile: below 576px */
 @media (max-width: 576px) {
   .home-hero {
-    padding-top: 1.25rem;
-    padding-bottom: 2rem;
+    padding: 15px 0;
   }
 
   .home-hero__title {
@@ -24,20 +19,13 @@
 
   .home-hero__desc {
     font-size: 0.9rem;
-    margin-bottom: 0.75rem;
   }
 
   .waste-bins-grid {
     margin-top: 1rem;
   }
-
-  .waste-bin-card {
-    padding: 0.72rem 0.5rem 0.72rem;
-  }
-
   .waste-bin-stage {
     height: 112px;
-    margin-bottom: 0.45rem;
   }
 
   .waste-bin-badge {
@@ -47,16 +35,6 @@
 
   .waste-bin-title {
     font-size: 0.86rem;
-  }
-
-  .waste-bin-desc {
-    font-size: 0.7rem;
-  }
-
-  .sorting-tray-panel {
-    margin-top: 1rem;
-    padding: 0.9rem 0.8rem 1rem;
-    border-radius: var(--precure-radius-md);
   }
 
   .sorting-progress-wrap {
@@ -71,7 +49,6 @@
   .waste-item-thumb-wrap {
     width: 60px;
     height: 60px;
-    margin-bottom: 0.4rem;
   }
 
   .waste-item-name {

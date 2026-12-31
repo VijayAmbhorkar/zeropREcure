@@ -1,11 +1,11 @@
 .sorting-tray-panel {
   position: relative;
-  margin-top: 1.35rem;
+  margin-top:10px;
   background-color: var(--precure-surface);
   border: 1px solid var(--precure-border);
   border-radius: var(--precure-radius-lg);
   box-shadow: var(--precure-shadow-md);
-  padding: 1.2rem 1.35rem 1.35rem;
+  padding: 15px;
 }
 
 .sorting-tray-header {
@@ -164,8 +164,8 @@
   align-items: center;
   justify-content: center;
   padding: 0.35rem;
-  margin-bottom: 0.55rem;
   overflow: hidden;
+  margin: 0;
 }
 
 .waste-item-thumb {
@@ -178,11 +178,11 @@
 }
 
 .waste-item-name {
-  font-size: 0.84rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--precure-navy);
   line-height: 1.25;
-  margin-bottom: 0.15rem;
+  margin: 0;
 }
 
 .waste-item-desc {

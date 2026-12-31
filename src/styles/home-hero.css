@@ -3,11 +3,22 @@
   overflow: hidden;
   background-color: var(--precure-bg);
   background-image:
-    radial-gradient(circle at 14% 16%, rgba(22, 163, 74, 0.09) 0%, transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(2, 132, 199, 0.09) 0%, transparent 44%),
-    radial-gradient(circle at 52% 72%, rgba(14, 165, 233, 0.06) 0%, transparent 52%);
-  padding-top: clamp(2rem, 3.8vw, 3.25rem);
-  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+    radial-gradient(
+      circle at 14% 16%,
+      rgba(22, 163, 74, 0.09) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      rgba(2, 132, 199, 0.09) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 52% 72%,
+      rgba(14, 165, 233, 0.06) 0%,
+      transparent 52%
+    );
+  padding: 25px 0;
 }
 
 /* Subtle architectural grid texture */
@@ -19,8 +30,16 @@
     linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    #000 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    #000 55%,
+    transparent 100%
+  );
 }
 
 /* Smooth pointer-following glow (desktop fine pointer only) */
@@ -76,21 +95,20 @@
 }
 
 .home-hero__title {
-  font-size: clamp(1.95rem, 4.2vw, 3.25rem);
+  font-size: 38px;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.12;
   color: var(--precure-navy);
-  margin-top: 0.85rem;
-  margin-bottom: 0.7rem;
+  margin: 0;
 }
 
 .home-hero__desc {
-  font-size: clamp(0.96rem, 1.35vw, 1.1rem);
+  font-size: 1rem;
   color: var(--precure-text-muted);
   max-width: 650px;
   margin-inline: auto;
-  margin-bottom: 0.95rem;
+  margin: 10px 0;
 }
 
 .home-hero__instruction-bar {
@@ -125,7 +143,9 @@
   text-decoration: none;
   padding: 0.32rem 0.65rem;
   border-radius: 999px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .home-hero__skip-link:hover {

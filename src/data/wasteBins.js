@@ -39,7 +39,7 @@ export const WASTE_BINS = [
   },
   {
     id: "general",
-    name: "General Waste",
+    name: "Special Care Waste",
     badge: "Black · Special Care",
     shortDescription: "Non-recyclable, broken glass & bulb waste",
     colorKey: "black",

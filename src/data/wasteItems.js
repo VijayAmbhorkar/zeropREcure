@@ -1,9 +1,9 @@
-import bananaPeelImg from "../assets/images/waste/banana-peel.png";
-import plasticBottleImg from "../assets/images/waste/plastic-bottle.png";
-import sanitaryPadImg from "../assets/images/waste/sanitary-pad.png";
-import lightBulbImg from "../assets/images/waste/light-bulb.png";
-import newspaperImg from "../assets/images/waste/newspaper.png";
-import teaBagImg from "../assets/images/waste/tea-bag.png";
+import bananaPeelImg from "../assets/images/waste/banana-peel.webp";
+import plasticBottleImg from "../assets/images/waste/plastic-bottle.webp";
+import sanitaryPadImg from "../assets/images/waste/sanitary-pad.webp";
+import lightBulbImg from "../assets/images/waste/light-bulb.webp";
+import newspaperImg from "../assets/images/waste/newspaper.webp";
+import teaBagImg from "../assets/images/waste/tea-bag.webp";
 
 /**
  * Add, remove, or update waste items here.

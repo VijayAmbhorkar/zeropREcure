@@ -11,13 +11,16 @@
   text-align: center;
   width: 100%;
   height: 100%;
-  padding: 1rem 0.75rem 0.95rem;
+  padding: 15px;
   background: rgba(255, 255, 255, 0.72);
   border: 1.5px solid rgba(226, 232, 240, 0.9);
   border-radius: var(--precure-radius-md);
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  transition: transform 0.26s var(--precure-ease), border-color 0.24s ease,
-    box-shadow 0.26s var(--precure-ease), background-color 0.24s ease;
+  transition:
+    transform 0.26s var(--precure-ease),
+    border-color 0.24s ease,
+    box-shadow 0.26s var(--precure-ease),
+    background-color 0.24s ease;
   user-select: none;
   min-height: 44px;
 }
@@ -57,7 +60,8 @@
 }
 
 @keyframes binGentleShake {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateX(0);
   }
   20% {
@@ -82,7 +86,6 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: 0.7rem;
   overflow: visible;
 }
 
@@ -95,15 +98,21 @@
 
 .waste-bin-cavity {
   position: absolute;
-  top: 17%;
-  left: 11%;
-  right: 11%;
-  height: 10%;
+  top: 0;
+  left: 0;
+  height: 100%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.28) 75%, transparent 100%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(15, 23, 42, 0.28) 75%,
+    transparent 100%
+  );
   opacity: 0;
   transform: scaleY(0.6);
-  transition: opacity 0.26s ease, transform 0.26s ease;
+  transition:
+    opacity 0.26s ease,
+    transform 0.26s ease;
   pointer-events: none;
 }
 
@@ -149,7 +158,7 @@
   border-radius: 999px;
   background-color: var(--bin-soft, rgba(15, 23, 42, 0.08));
   color: var(--bin-accent, var(--precure-navy));
-  margin-bottom: 0.35rem;
+  margin: 0.35rem 0;
 }
 
 .waste-bin-badge__dot {
@@ -163,11 +172,11 @@
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--precure-navy);
-  margin-bottom: 0.18rem;
+  margin: 0;
 }
 
 .waste-bin-desc {
-  font-size: 0.76rem;
+  font-size: 13px;
   color: var(--precure-text-muted);
   line-height: 1.38;
   margin-bottom: 0;
@@ -186,7 +195,9 @@
   padding: 0.14rem 0.5rem;
   opacity: 0;
   transform: translateY(3px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   pointer-events: none;
 }
 

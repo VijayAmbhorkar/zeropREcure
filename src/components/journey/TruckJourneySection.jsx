@@ -194,7 +194,7 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
                 className="btn pj-know-more-btn d-inline-flex align-items-center gap-2"
                 data-cursor="link"
               >
-                <span>Know More</span>
+                <span>PickUp your Waste</span>
                 <i className="bi bi-arrow-right" aria-hidden="true" />
               </Link>
             </div>

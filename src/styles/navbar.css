@@ -3,7 +3,6 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--precure-border);
-  min-height: 66px;
   z-index: 1030;
   transition:
     box-shadow 0.25s ease,

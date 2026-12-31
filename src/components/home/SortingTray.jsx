@@ -74,7 +74,7 @@ export default function SortingTray({
           onContinue={onContinue}
         />
       ) : (
-        <div className="row g-2 g-sm-3 mt-2">
+        <div className="row g-2 g-sm-3">
           {items.map((item) => (
             <div className="col-6 col-md-4 col-lg-2 d-flex" key={item.id}>
               <WasteItem
