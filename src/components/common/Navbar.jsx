@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import companyLogo from "../../assets/images/logo/company-logo.png";
-import { BRAND_INFO, NAV_LINKS } from "../../data/navigationData";
+import { BRAND_INFO, NAV_LINKS, ROUTES } from "../../data/siteConfig";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,27 +24,20 @@ export default function Navbar() {
         <div className="container">
           <Link
             className="precure-brand"
-            to="/"
+            to={ROUTES.HOME}
             onClick={closeMenu}
             data-cursor="link"
-            aria-label="ZeroPrecure Home"
+            aria-label={`${BRAND_INFO.shortName} — ${BRAND_INFO.legalName} Waste Guide`}
           >
             <img
               src={companyLogo}
-              alt="ZeroPrecure pREcure official logo"
+              alt={`${BRAND_INFO.shortName} by ${BRAND_INFO.legalName} official logo`}
               className="precure-brand__logo"
-              width="36"
-              height="36"
+              width="90"
+              height="90"
               loading="eager"
               fetchPriority="high"
             />
-            {/* <span className="precure-brand__text">
-              <span className="precure-brand__title">
-                {BRAND_INFO.name}{" "}
-                <span className="fw-semibold text-muted small">/ {BRAND_INFO.shortName}</span>
-              </span>
-              <span className="precure-brand__sub">{BRAND_INFO.tagline}</span>
-            </span> */}
           </Link>
 
           <button
@@ -67,7 +60,7 @@ export default function Navbar() {
                 <li className="nav-item" key={item.path}>
                   <NavLink
                     to={item.path}
-                    end={item.path === "/"}
+                    end={Boolean(item.end)}
                     onClick={closeMenu}
                     data-cursor="link"
                     className={({ isActive }) =>

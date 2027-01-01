@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { WASTE_BINS } from "../data/wasteBins";
+import { WASTE_STREAMS } from "../data/siteConfig";
 import { SORTING_FACTS, WASTE_ITEMS } from "../data/wasteItems";
 
-const BIN_LOOKUP = WASTE_BINS.reduce((acc, bin) => {
+const BIN_LOOKUP = WASTE_STREAMS.reduce((acc, bin) => {
   acc[bin.id] = bin;
   return acc;
 }, {});
@@ -120,7 +120,7 @@ export function useWasteSorting() {
   }, [clearScheduledTimers]);
 
   return {
-    bins: WASTE_BINS,
+    bins: WASTE_STREAMS,
     items: WASTE_ITEMS,
     sortedSet,
     sortedCount,

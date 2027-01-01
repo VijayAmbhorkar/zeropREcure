@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { getPickupPath } from "../../data/siteConfig";
 import { useInViewOnce } from "../../hooks/useInViewOnce";
 import JourneyStepCard from "./JourneyStepCard";
 
@@ -190,11 +191,11 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
               </button> */}
 
               <Link
-                to={`/where-waste-goes?stream=${journey.id}`}
+                to={getPickupPath(journey.id)}
                 className="btn pj-know-more-btn d-inline-flex align-items-center gap-2"
                 data-cursor="link"
               >
-                <span>PickUp your Waste</span>
+                <span>PickUp Your Waste</span>
                 <i className="bi bi-arrow-right" aria-hidden="true" />
               </Link>
             </div>

@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import { ROUTES } from "../../data/siteConfig";
 
 export default function CTASection({
   title = "Ready to Make Every Bin Count?",
-  description = "Explore our detailed waste guide or see how transparent segregation powers cleaner recovery across communities.",
-  primaryLabel = "Explore Waste Guide",
-  primaryTo = "/waste-guide",
+  description = "Schedule QR-tracked doorstep waste collection or explore how transparent segregation powers cleaner recovery across Maharashtra.",
+  primaryLabel = "PickUp Your Waste",
+  primaryTo = ROUTES.PICKUP_YOUR_WASTE,
   secondaryLabel = "Where Waste Goes",
-  secondaryTo = "/where-waste-goes",
+  secondaryTo = ROUTES.WHERE_WASTE_GOES,
 }) {
   return (
     <section className="precure-cta-band py-5">

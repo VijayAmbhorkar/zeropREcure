@@ -521,15 +521,14 @@
 }
 
 .pj-know-more-btn {
-  width: 158px;
-  min-width: 158px;
-  max-width: 158px;
+  min-width: 176px;
   min-height: 44px;
   justify-content: center;
   border-radius: 999px;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.15rem;
   font-size: 0.88rem;
   font-weight: 700;
+  white-space: nowrap;
   color: #ffffff;
   background-color: var(--journey-accent, #16a34a);
   border: 1px solid var(--journey-accent, #16a34a);
@@ -623,10 +622,8 @@
   }
 
   .pj-know-more-btn {
-    flex: 0 0 158px;
-    width: 158px;
-    min-width: 158px;
-    max-width: 158px;
+    flex: 0 0 auto;
+    min-width: 176px;
     justify-content: center;
   }
 }

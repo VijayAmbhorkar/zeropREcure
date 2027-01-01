@@ -1,0 +1,290 @@
+/* PickUp Your Waste Page Styles */
+
+.pickup-hero {
+  position: relative;
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(22, 163, 74, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(2, 132, 199, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--precure-border);
+}
+
+.pickup-hero__title {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: var(--precure-charcoal);
+}
+
+.pickup-hero__media-card {
+  position: relative;
+  border-radius: var(--precure-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--precure-border);
+  box-shadow: var(--precure-shadow-lg);
+  background-color: #e2e8f0;
+  aspect-ratio: 16 / 9;
+}
+
+.pickup-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pickup-hero__media-badge {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(31, 41, 55, 0.9);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.pickup-hero__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--precure-text);
+  background-color: #ffffff;
+  border: 1px solid var(--precure-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+}
+
+/* Scheduler & 4-Column Bin Selector */
+.pickup-scheduler-section {
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
+  background-color: var(--precure-bg);
+}
+
+.pickup-bin-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem 0.65rem;
+  border-radius: var(--precure-radius-md);
+  background-color: #ffffff;
+  border: 1.5px solid var(--precure-border);
+  box-shadow: var(--precure-shadow-sm);
+  transition:
+    transform 0.2s var(--precure-ease),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pickup-bin-option:hover,
+.pickup-bin-option:focus-visible {
+  border-color: var(--stream-accent, var(--precure-green));
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.pickup-bin-option.is-selected {
+  border-color: var(--stream-accent, var(--precure-green));
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.09),
+    0 0 0 3px var(--stream-soft, rgba(22, 163, 74, 0.16));
+}
+
+.pickup-bin-option__img-wrap {
+  width: 68px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.45rem;
+}
+
+.pickup-bin-option__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.pickup-bin-option__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--stream-soft, rgba(22, 163, 74, 0.1));
+  color: var(--stream-accent, var(--precure-green));
+  margin-bottom: 0.35rem;
+}
+
+.pickup-bin-option__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--precure-charcoal);
+  margin-bottom: 0.25rem;
+}
+
+.pickup-bin-option__preview {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--precure-text-muted);
+  margin-bottom: 0;
+}
+
+.pickup-guidance-card {
+  background-color: #ffffff;
+  border: 1.5px solid var(--stream-accent, var(--precure-green));
+  border-radius: var(--precure-radius-md);
+  box-shadow: var(--precure-shadow-sm);
+  padding: 1.25rem;
+}
+
+.pickup-guidance-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--precure-text);
+}
+
+.pickup-guidance-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.pickup-form-card {
+  background-color: #ffffff;
+  border: 1px solid var(--precure-border);
+  border-top: 4px solid var(--stream-accent, var(--precure-green));
+  border-radius: var(--precure-radius-md);
+  box-shadow: var(--precure-shadow-md);
+  padding: 1.5rem;
+}
+
+.pickup-submit-btn {
+  background-color: var(--stream-accent, var(--precure-green));
+  border-color: var(--stream-accent, var(--precure-green));
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: 700;
+  min-height: 46px;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.pickup-submit-btn:hover,
+.pickup-submit-btn:focus-visible {
+  background-color: var(--stream-accent, var(--precure-green));
+  border-color: var(--stream-accent, var(--precure-green));
+  color: #ffffff;
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+/* 3-Step QR Strip */
+.pickup-qr-strip {
+  padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+  background-color: #ffffff;
+  border-top: 1px solid var(--precure-border);
+  border-bottom: 1px solid var(--precure-border);
+}
+
+.pickup-step-card {
+  background-color: var(--precure-bg);
+  border: 1px solid var(--precure-border);
+  border-radius: var(--precure-radius-md);
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.pickup-step-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(22, 163, 74, 0.1);
+  color: var(--precure-green);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Dispatch Proof */
+.pickup-proof-section {
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
+  background-color: var(--precure-bg);
+}
+
+.pickup-proof-media {
+  border-radius: var(--precure-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--precure-border);
+  box-shadow: var(--precure-shadow-md);
+  aspect-ratio: 16 / 9;
+  background-color: #e2e8f0;
+}
+
+.pickup-proof-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Testimonials */
+.pickup-testimonials-section {
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
+  background-color: #ffffff;
+  border-top: 1px solid var(--precure-border);
+}
+
+/* Accessible Modal */
+.pickup-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.pickup-modal-dialog {
+  width: min(100%, 620px);
+  background-color: #ffffff;
+  border-radius: var(--precure-radius-lg);
+  border: 1px solid var(--precure-border);
+  box-shadow: var(--precure-shadow-lg);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pickup-bin-option,
+  .pickup-submit-btn {
+    transition: none;
+  }
+}

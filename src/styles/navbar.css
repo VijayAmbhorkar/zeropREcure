@@ -23,7 +23,9 @@
 
 .precure-brand__logo {
   height: 90px;
-  width: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
 }
 
 .precure-brand__text {

@@ -5,9 +5,10 @@ import Footer from "./components/common/Footer";
 import LivePreloader from "./components/common/LivePreloader";
 import Navbar from "./components/common/Navbar";
 import ScrollToTop from "./components/common/ScrollToTop";
+import { ROUTES } from "./data/siteConfig";
 import Home from "./pages/Home";
 
-const WasteGuide = lazy(() => import("./pages/WasteGuide"));
+const PickUpYourWaste = lazy(() => import("./pages/PickUpYourWaste"));
 const WhereWasteGoes = lazy(() => import("./pages/WhereWasteGoes"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -86,12 +87,16 @@ export default function App() {
       <main className="precure-main">
         <Suspense fallback={<LivePreloader compact />}>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/waste-guide" element={<WasteGuide />} />
-            <Route path="/where-waste-goes" element={<WhereWasteGoes />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path={ROUTES.HOME} element={<Home />} />
+            <Route path={ROUTES.PICKUP_YOUR_WASTE} element={<PickUpYourWaste />} />
+            <Route
+              path={ROUTES.LEGACY_WASTE_GUIDE}
+              element={<Navigate to={ROUTES.PICKUP_YOUR_WASTE} replace />}
+            />
+            <Route path={ROUTES.WHERE_WASTE_GOES} element={<WhereWasteGoes />} />
+            <Route path={ROUTES.ABOUT} element={<About />} />
+            <Route path={ROUTES.CONTACT} element={<Contact />} />
+            <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
           </Routes>
         </Suspense>
       </main>

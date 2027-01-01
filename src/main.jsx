@@ -10,6 +10,7 @@ import "./styles/waste-bins.css";
 import "./styles/sorting-tray.css";
 import "./styles/truckJourney.css";
 import "./styles/wasteTransformation.css";
+import "./styles/pickup.css";
 import "./styles/responsive.css";
 import App from "./App.jsx";
 

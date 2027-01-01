@@ -1,12 +1,14 @@
 :root {
-  /* Brand Palette - Inspired by official pREcure circular logo */
+  /* Brand Palette - Zero Waste India Management (MH) Pvt Ltd / pREcure 4-color system */
   --precure-green: #16a34a;
   --precure-green-soft: #dcfce7;
   --precure-blue: #0284c7;
   --precure-blue-soft: #e0f2fe;
   --precure-red: #dc2626;
   --precure-red-soft: #fee2e2;
-  --precure-navy: #111827;
+  --precure-charcoal: #1f2937;
+  --precure-charcoal-soft: #e2e8f0;
+  --precure-navy: #1f2937;
   --precure-navy-soft: #e2e8f0;
 
   /* Neutrals */
