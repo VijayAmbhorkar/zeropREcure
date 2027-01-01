@@ -3,11 +3,6 @@ import blueTruckImg from "../assets/images/trucks/blue-truck.webp";
 import redTruckImg from "../assets/images/trucks/red-truck.webp";
 import blackTruckImg from "../assets/images/trucks/black-truck.webp";
 
-import wetOutputImg from "../assets/images/outputs/wet-output.webp";
-import dryOutputImg from "../assets/images/outputs/dry-output.webp";
-import sanitaryOutputImg from "../assets/images/outputs/sanitary-output.webp";
-import generalOutputImg from "../assets/images/outputs/general-output.webp";
-
 export const MRF_OVERVIEW_STEPS = [
   "Waste Collection",
   "Truck Arrival",
@@ -26,7 +21,7 @@ export const WASTE_PROCESS_STREAMS = [
     name: "Wet / Organic Waste",
     bayLabel: "Bay 01 · Green Organic Dock",
     accentColor: "#16a34a",
-    softBg: "rgba(22, 163, 74, 0.11)",
+    softBg: "#ecfdf5",
     truckImage: greenTruckImg,
     truckAlt: "pREcure green wet waste collection truck arriving at Bay 01",
     facilityHighlight:
@@ -98,15 +93,6 @@ export const WASTE_PROCESS_STREAMS = [
         position: { x: 47, y: 43 },
       },
     ],
-    output: {
-      badge: "Organic Recovery Pathway",
-      title: "Nutrient-Rich Compost & Biogas Potential",
-      summary:
-        "Clean source-separated organics support natural soil conditioning and enclosed anaerobic energy recovery without contaminating dry recyclables.",
-      tags: ["Soil Compost", "Biogas Feedstock", "Landfill Diversion"],
-      image: wetOutputImg,
-      imageAlt: "Young green seedling thriving in finished organic compost soil",
-    },
   },
   {
     id: "dry",
@@ -114,7 +100,7 @@ export const WASTE_PROCESS_STREAMS = [
     name: "Dry / Recyclable Waste",
     bayLabel: "Bay 02 · Blue Recovery Dock",
     accentColor: "#0284c7",
-    softBg: "rgba(2, 132, 199, 0.11)",
+    softBg: "#f0f9ff",
     truckImage: blueTruckImg,
     truckAlt: "pREcure blue dry waste collection truck arriving at Bay 02",
     facilityHighlight:
@@ -186,15 +172,6 @@ export const WASTE_PROCESS_STREAMS = [
         position: { x: 72, y: 63 },
       },
     ],
-    output: {
-      badge: "Material Recovery Output",
-      title: "Sorted Paper, Plastic & Metal Bales",
-      summary:
-        "Separated dry materials retain higher material integrity when kept free of food moisture, enabling cleaner secondary manufacturing.",
-      tags: ["Baled Cardboard & Paper", "Sorted Polymers", "Recovered Metals"],
-      image: dryOutputImg,
-      imageAlt: "Compressed bales of sorted recyclable cardboard ready for processing",
-    },
   },
   {
     id: "sanitary",
@@ -202,7 +179,7 @@ export const WASTE_PROCESS_STREAMS = [
     name: "Sanitary Waste",
     bayLabel: "Bay 03 · Red Isolated Treatment Dock",
     accentColor: "#dc2626",
-    softBg: "rgba(220, 38, 38, 0.11)",
+    softBg: "#fef2f2",
     truckImage: redTruckImg,
     truckAlt: "pREcure red sanitary waste collection truck arriving at Bay 03",
     facilityHighlight:
@@ -274,15 +251,6 @@ export const WASTE_PROCESS_STREAMS = [
         position: { x: 72, y: 46 },
       },
     ],
-    output: {
-      badge: "Authorised Safe Handling",
-      title: "Sterilized Inert Residue & Zero Cross-Contamination",
-      summary:
-        "Keeping sanitary waste completely isolated from dry MRF lines protects sanitation workers and preserves recyclable stream purity.",
-      tags: ["Isolated Wing", "Authorised Treatment", "Worker Safety"],
-      image: sanitaryOutputImg,
-      imageAlt: "Modern controlled environmental treatment facility monitoring safe output",
-    },
   },
   {
     id: "general",
@@ -290,7 +258,7 @@ export const WASTE_PROCESS_STREAMS = [
     name: "General / Special Care Waste",
     bayLabel: "Bay 04 · Charcoal Residual Dock",
     accentColor: "#1f2937",
-    softBg: "rgba(31, 41, 55, 0.1)",
+    softBg: "#f3f4f6",
     truckImage: blackTruckImg,
     truckAlt: "pREcure black general waste collection truck arriving at Bay 04",
     facilityHighlight:
@@ -362,14 +330,5 @@ export const WASTE_PROCESS_STREAMS = [
         position: { x: 81, y: 62 },
       },
     ],
-    output: {
-      badge: "Controlled Residual Pathway",
-      title: "Safe Residual Isolation & Authorised Disposal",
-      summary:
-        "Inspecting and isolating non-recyclable and fragile items keeps contaminants out of compost and recycling streams.",
-      tags: ["Residual Screening", "Special-Care Handling", "Lined Containment"],
-      image: generalOutputImg,
-      imageAlt: "Engineered sanitary containment facility for controlled residual disposal",
-    },
   },
 ];

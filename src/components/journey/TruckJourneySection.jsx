@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { getPickupPath } from "../../data/siteConfig";
 import { useInViewOnce } from "../../hooks/useInViewOnce";
 import JourneyStepCard from "./JourneyStepCard";
+import Icon from "../common/Icon";
 
 const STEP_DELAYS_MS = [180, 360, 540];
 
@@ -119,7 +120,7 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
                         role="img"
                         aria-label={journey.truckAlt}
                       >
-                        <i className="bi bi-truck fs-1" aria-hidden="true" />
+                        <Icon name="truck" className="fs-1" />
                         <span>{journey.title} Collection Truck</span>
                       </div>
                     ) : (
@@ -142,7 +143,7 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
                 {/* Subtle directional connector from truck into Step 01 */}
                 <div className="pj-truck-connector d-none d-lg-flex" aria-hidden="true">
                   <span className="pj-truck-connector__line" />
-                  <i className="bi bi-arrow-right-short" />
+                  <Icon name="arrow-right-short" />
                 </div>
               </div>
             </div>
@@ -162,7 +163,7 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
                       />
                       {index < journey.steps.length - 1 && (
                         <div className="pj-step-arrow d-none d-lg-flex" aria-hidden="true">
-                          <i className="bi bi-arrow-right" />
+                          <Icon name="arrow-right" />
                         </div>
                       )}
                     </Fragment>
@@ -180,23 +181,13 @@ export default function TruckJourneySection({ journey, onRegisterSection }) {
             </div>
 
             <div className="pj-action-buttons">
-              {/* <button
-                type="button"
-                className="btn pj-replay-btn d-inline-flex align-items-center gap-2"
-                onClick={replay}
-                data-cursor="link"
-              >
-                <i className="bi bi-arrow-counterclockwise" aria-hidden="true" />
-                <span>Replay Animation</span>
-              </button> */}
-
               <Link
                 to={getPickupPath(journey.id)}
                 className="btn pj-know-more-btn d-inline-flex align-items-center gap-2"
                 data-cursor="link"
               >
                 <span>PickUp Your Waste</span>
-                <i className="bi bi-arrow-right" aria-hidden="true" />
+                <Icon name="arrow-right" />
               </Link>
             </div>
           </div>

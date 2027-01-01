@@ -1,0 +1,162 @@
+/* Government Policy & Compliance Section */
+
+.policy-section {
+  position: relative;
+  padding: clamp(2.75rem, 5vw, 4.5rem) 0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(2, 132, 199, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 88% 75%, rgba(22, 163, 74, 0.06) 0%, transparent 45%),
+    linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+  border-top: 1px solid var(--precure-border);
+}
+
+.policy-section__title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--precure-charcoal);
+}
+
+.policy-pdf-btn {
+  background-color: var(--precure-charcoal);
+  border: 1px solid var(--precure-charcoal);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: var(--fs-button);
+  font-weight: 600;
+  padding: 0.65rem 1.15rem;
+  min-height: 44px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.policy-pdf-btn:hover,
+.policy-pdf-btn:focus-visible {
+  background-color: #111827;
+  border-color: #111827;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(31, 41, 55, 0.18);
+}
+
+.policy-obligation-card {
+  background-color: #ffffff;
+  border: 1px solid var(--precure-border);
+  border-radius: var(--precure-radius-md);
+  padding: 1.15rem;
+  box-shadow: var(--precure-shadow-sm);
+  height: 100%;
+  transition:
+    transform 0.22s var(--precure-ease),
+    box-shadow 0.22s var(--precure-ease);
+}
+
+.policy-obligation-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--precure-shadow-md);
+}
+
+.policy-bins-row {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.42rem;
+  min-height: 42px;
+}
+
+.policy-bin-icon {
+  font-size: 1.65rem;
+}
+
+.policy-icon-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.policy-bwg-card {
+  background-color: #ffffff;
+  border: 1px solid var(--precure-border);
+  border-radius: var(--precure-radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--precure-shadow-sm);
+}
+
+.policy-bwg-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  flex: 1 1 auto;
+}
+
+.policy-bwg-metric {
+  background-color: var(--precure-bg);
+  border: 1px solid var(--precure-border);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+}
+
+.policy-bwg-metric dt {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--precure-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.policy-bwg-metric dd {
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--precure-charcoal);
+  margin: 0;
+}
+
+.policy-eligibility-btn {
+  background-color: var(--precure-blue);
+  border: 1px solid var(--precure-blue);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: var(--fs-button);
+  font-weight: 700;
+  padding: 0.65rem 1.25rem;
+  min-height: 44px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.policy-eligibility-btn:hover,
+.policy-eligibility-btn:focus-visible {
+  background-color: var(--precure-blue);
+  border-color: var(--precure-blue);
+  color: #ffffff;
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+}
+
+@media (max-width: 767.98px) {
+  .policy-bwg-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-eligibility-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .policy-pdf-btn,
+  .policy-obligation-card,
+  .policy-eligibility-btn {
+    transition: none;
+  }
+}

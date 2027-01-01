@@ -8,7 +8,6 @@ export const ROUTES = {
   PICKUP_YOUR_WASTE: "/pickup-your-waste",
   WHERE_WASTE_GOES: "/where-waste-goes",
   ABOUT: "/about",
-  CONTACT: "/contact",
   LEGACY_WASTE_GUIDE: "/waste-guide",
 };
 
@@ -21,28 +20,66 @@ export const BRAND_COLORS = {
   charcoal: "#1f2937",
 };
 
+export const CONTACT_INFO = {
+  phone: "6355540109",
+  email: "info@precure.in",
+};
+
 export const BRAND_INFO = {
+  shortName: "pREcure",
   legalName: "Zero Waste India Management (MH) Pvt Ltd",
   name: "Zero Waste India Management (MH) Pvt Ltd",
-  // shortName: "pREcure",
-  displayName: "Zero Waste India Management (MH) Pvt Ltd (pREcure)",
-  // tagline: "Transparent Waste Tech",
-  // region: "Maharashtra, India",
-  // ctaLabel: "Track Waste",
+  displayName: "Zero Waste India Management (MH) Pvt Ltd",
+  region: "Surat, Gujarat, India",
   ctaPath: ROUTES.WHERE_WASTE_GOES,
   siteUrl:
     (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) ||
-    "",
-  contactEmail: "care@zerowasteindia.in",
-  contactPhone: "+91 20 0000 0000",
+    "https://precure.in",
+  movementUrl:
+    (typeof import.meta !== "undefined" && import.meta.env?.VITE_MOVEMENT_URL) ||
+    "https://asup.in/",
 };
 
 export const NAV_LINKS = [
   { label: "Waste Guide", path: ROUTES.HOME, end: true },
   { label: "PickUp Your Waste", path: ROUTES.PICKUP_YOUR_WASTE, end: true },
   { label: "Where Waste Goes", path: ROUTES.WHERE_WASTE_GOES, end: true },
-  { label: "About pREcure", path: ROUTES.ABOUT, end: true },
-  { label: "Contact", path: ROUTES.CONTACT, end: true },
+  { label: "Who We Are", path: ROUTES.ABOUT, end: true },
+];
+
+export const SOCIAL_LINKS = [
+  {
+    id: "linkedin",
+    name: "LinkedIn",
+    ariaLabel: "pREcure on LinkedIn",
+    url: "https://www.linkedin.com/",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    ariaLabel: "pREcure on Instagram",
+    url: "https://www.instagram.com/",
+  },
+  {
+    id: "x",
+    name: "X (Twitter)",
+    ariaLabel: "pREcure on X (Twitter)",
+    url: "https://x.com/",
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    ariaLabel: "pREcure on YouTube",
+    url: "https://www.youtube.com/",
+  },
+];
+
+export const COMPANY_LOCATIONS = [
+  {
+    id: "surat",
+    title: "Surat Operations",
+    detail: "Surat, Gujarat, India",
+  },
 ];
 
 export const WASTE_STREAMS = [
@@ -56,7 +93,7 @@ export const WASTE_STREAMS = [
     shortDescription: "Biodegradable kitchen & organic waste",
     colorKey: "green",
     accentColor: BRAND_COLORS.green,
-    softBg: "rgba(22, 163, 74, 0.1)",
+    softBg: "#ecfdf5",
     image: wetBinImg,
     imageWidth: 533,
     imageHeight: 944,
@@ -89,7 +126,7 @@ export const WASTE_STREAMS = [
     shortDescription: "Clean plastic, paper, metal & cardboard",
     colorKey: "blue",
     accentColor: BRAND_COLORS.blue,
-    softBg: "rgba(2, 132, 199, 0.1)",
+    softBg: "#f0f9ff",
     image: dryBinImg,
     imageWidth: 864,
     imageHeight: 931,
@@ -122,7 +159,7 @@ export const WASTE_STREAMS = [
     shortDescription: "Wrapped hygiene, medical & bio-care waste",
     colorKey: "red",
     accentColor: BRAND_COLORS.red,
-    softBg: "rgba(220, 38, 38, 0.1)",
+    softBg: "#fef2f2",
     image: sanitaryBinImg,
     imageWidth: 498,
     imageHeight: 936,
@@ -155,7 +192,7 @@ export const WASTE_STREAMS = [
     shortDescription: "Non-recyclable, broken glass & bulb waste",
     colorKey: "charcoal",
     accentColor: BRAND_COLORS.charcoal,
-    softBg: "rgba(31, 41, 55, 0.09)",
+    softBg: "#f3f4f6",
     image: generalBinImg,
     imageWidth: 555,
     imageHeight: 989,
@@ -195,10 +232,17 @@ export function getStreamById(streamId) {
   );
 }
 
-export function getPickupPath(streamId) {
-  if (!streamId) return ROUTES.PICKUP_YOUR_WASTE;
-  const resolved = resolveStreamId(streamId);
-  return `${ROUTES.PICKUP_YOUR_WASTE}?stream=${resolved}`;
+export function getPickupPath(streamId, options = {}) {
+  if (!streamId && !options.bwgEligible) return ROUTES.PICKUP_YOUR_WASTE;
+  const params = new URLSearchParams();
+  if (streamId) {
+    params.set("stream", resolveStreamId(streamId));
+  }
+  if (options.bwgEligible) {
+    params.set("bwg", "1");
+  }
+  const qs = params.toString();
+  return qs ? `${ROUTES.PICKUP_YOUR_WASTE}?${qs}` : ROUTES.PICKUP_YOUR_WASTE;
 }
 
 export function getWhereWasteGoesPath(streamId) {
@@ -229,21 +273,21 @@ export const BWG_THRESHOLDS = {
 export const PICKUP_STEPS = [
   {
     step: "01",
-    icon: "bi-qr-code",
+    icon: "qr-code",
     title: "Segregate & Tag",
     description:
       "Sort household or society waste into color-coded bins and affix your pREcure QR location label.",
   },
   {
     step: "02",
-    icon: "bi-upc-scan",
+    icon: "upc-scan",
     title: "Doorstep QR Scan",
     description:
       "Our pREcure truck or EV two-wheeler arrives in your chosen slot and scans each bin QR before loading.",
   },
   {
     step: "03",
-    icon: "bi-patch-check",
+    icon: "patch-check",
     title: "Verified Dispatch Proof",
     description:
       "Receive timestamped weight, stream routing, and MRF/composting manifest proof for full compliance.",
@@ -252,38 +296,38 @@ export const PICKUP_STEPS = [
 
 export const DISPATCH_PROOFS = [
   {
-    id: "dp-pune",
-    batchCode: "QR-MH12-4092",
+    id: "dp-surat-wet",
+    batchCode: "QR-SU-4092",
     streamId: "wet",
     streamLabel: "Green Wet Waste",
     accentColor: BRAND_COLORS.green,
-    society: "Greenwood Enclave Co-op Society, Pune",
+    society: "Surat Residential Society",
     weight: "148 kg",
-    vehicle: "EV-2W + Mini Tipper #MH12-08",
+    vehicle: "EV-2W + Mini Tipper 01",
     destination: "Aerobic Composting & Biogas Bay 01",
     timestamp: "08:14 AM · QR Verified",
   },
   {
-    id: "dp-mumbai",
-    batchCode: "QR-MH02-8831",
+    id: "dp-surat-dry",
+    batchCode: "QR-SU-8831",
     streamId: "dry",
     streamLabel: "Blue Dry Recyclables",
     accentColor: BRAND_COLORS.blue,
-    society: "Seaview Residences Tower B, Mumbai",
+    society: "Surat Commercial Campus",
     weight: "92 kg",
-    vehicle: "pREcure Blue MRF Van #MH02-14",
+    vehicle: "pREcure Blue MRF Van 02",
     destination: "Material Recovery Facility Bay 02",
     timestamp: "11:05 AM · QR Verified",
   },
   {
-    id: "dp-nagpur",
-    batchCode: "QR-MH31-2174",
+    id: "dp-surat-sanitary",
+    batchCode: "QR-SU-2174",
     streamId: "sanitary",
     streamLabel: "Red Sanitary & Charcoal Care",
     accentColor: BRAND_COLORS.red,
-    society: "Sahyadri Diagnostics & Heights, Nagpur",
+    society: "Surat Healthcare Campus",
     weight: "34 kg",
-    vehicle: "Isolated Red Route #MH31-03",
+    vehicle: "Isolated Red Route 03",
     destination: "Authorized Safe Treatment Wing",
     timestamp: "02:40 PM · QR Verified",
   },
@@ -295,8 +339,8 @@ export const COMMUNITY_TESTIMONIALS = [
     quote:
       "Switching to pREcure's 4-bin QR pickup solved our 240-flat society's morning collection delays and gave our committee clear monthly diversion proof.",
     author: "Anjali Deshmukh",
-    role: "Secretary, Kothrud Greens CHS",
-    city: "Pune, Maharashtra",
+    role: "Secretary, Vesu Greens Society",
+    city: "Surat, Gujarat",
     streamTag: "Wet & Dry BWG Route",
   },
   {
@@ -305,7 +349,7 @@ export const COMMUNITY_TESTIMONIALS = [
       "Their collectors scan every QR tag right at the gate and keep sanitary waste completely isolated from dry recyclables. Residents finally trust where each bin goes.",
     author: "Rohan Kulkarni",
     role: "Facility Manager, Meridian Tech Park",
-    city: "Navi Mumbai, Maharashtra",
+    city: "Surat, Gujarat",
     streamTag: "4-Stream QR Manifest",
   },
   {
@@ -313,8 +357,8 @@ export const COMMUNITY_TESTIMONIALS = [
     quote:
       "Checking our BWG eligibility took less than a minute, and the electric two-wheeler team navigates our narrow lane cleanly every morning.",
     author: "Meenakshi Joshi",
-    role: "Resident Coordinator, Shivaji Nagar",
-    city: "Nagpur, Maharashtra",
+    role: "Resident Coordinator, Adajan",
+    city: "Surat, Gujarat",
     streamTag: "Doorstep EV PickUp",
   },
 ];

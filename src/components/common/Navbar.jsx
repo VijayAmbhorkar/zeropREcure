@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import companyLogo from "../../assets/images/logo/company-logo.png";
+import Icon from "./Icon";
 import { BRAND_INFO, NAV_LINKS, ROUTES } from "../../data/siteConfig";
 
 export default function Navbar() {
@@ -19,19 +20,24 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className={`sticky-top precure-navbar ${isScrolled ? "is-scrolled" : ""}`}>
-      <nav className="navbar navbar-expand-lg py-2" aria-label="Primary Navigation">
+    <header
+      className={`sticky-top precure-navbar ${isScrolled ? "is-scrolled" : ""}`}
+    >
+      <nav
+        className="navbar navbar-expand-lg py-2"
+        aria-label="Primary Navigation"
+      >
         <div className="container">
           <Link
             className="precure-brand"
             to={ROUTES.HOME}
             onClick={closeMenu}
             data-cursor="link"
-            aria-label={`${BRAND_INFO.shortName} — ${BRAND_INFO.legalName} Waste Guide`}
+            aria-label={`${BRAND_INFO.shortName} Waste Guide`}
           >
             <img
               src={companyLogo}
-              alt={`${BRAND_INFO.shortName} by ${BRAND_INFO.legalName} official logo`}
+              alt={`${BRAND_INFO.shortName} official logo`}
               className="precure-brand__logo"
               width="90"
               height="90"
@@ -48,14 +54,14 @@ export default function Navbar() {
             aria-label="Toggle navigation menu"
             onClick={() => setIsOpen((prev) => !prev)}
           >
-            <i className={`bi ${isOpen ? "bi-x-lg" : "bi-list"} fs-5`} aria-hidden="true" />
+            <Icon name={isOpen ? "close" : "menu"} className="fs-5" />
           </button>
 
           <div
             className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
             id="precurePrimaryNav"
           >
-            <ul className="navbar-nav mx-auto my-2 my-lg-0 align-items-lg-center gap-lg-1">
+            <ul className="navbar-nav ms-auto my-2 my-lg-0 align-items-lg-center gap-lg-1">
               {NAV_LINKS.map((item) => (
                 <li className="nav-item" key={item.path}>
                   <NavLink
@@ -73,17 +79,6 @@ export default function Navbar() {
               ))}
             </ul>
 
-            <div className="d-flex align-items-center pt-2 pt-lg-0">
-              <Link
-                to={BRAND_INFO.ctaPath}
-                onClick={closeMenu}
-                data-cursor="link"
-                className="btn precure-nav-cta d-inline-flex align-items-center gap-2"
-              >
-                <span>{BRAND_INFO.ctaLabel}</span>
-                <i className="bi bi-arrow-right-short fs-5 lh-1" aria-hidden="true" />
-              </Link>
-            </div>
           </div>
         </div>
       </nav>

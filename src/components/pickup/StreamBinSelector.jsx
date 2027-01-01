@@ -1,3 +1,5 @@
+import Icon from "../common/Icon";
+
 export default function StreamBinSelector({
   streams,
   selectedStream,
@@ -99,16 +101,13 @@ export default function StreamBinSelector({
         <div className="row g-3">
           <div className="col-12 col-md-6">
             <h4 className="h6 fw-bold text-success mb-2 d-flex align-items-center gap-2">
-              <i className="bi bi-check-circle-fill" aria-hidden="true" />
+              <Icon name="check-circle-fill" />
               <span>Should Be</span>
             </h4>
             <ul className="pickup-guidance-list">
               {selectedStream.pickupGuidance.shouldBe.map((item) => (
                 <li key={item}>
-                  <i
-                    className="bi bi-check2 text-success mt-1 flex-shrink-0"
-                    aria-hidden="true"
-                  />
+                  <Icon name="check-2" className="text-success mt-1" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -117,16 +116,13 @@ export default function StreamBinSelector({
 
           <div className="col-12 col-md-6">
             <h4 className="h6 fw-bold text-danger mb-2 d-flex align-items-center gap-2">
-              <i className="bi bi-x-circle-fill" aria-hidden="true" />
+              <Icon name="cross-circle-fill" />
               <span>Avoid</span>
             </h4>
             <ul className="pickup-guidance-list">
               {selectedStream.pickupGuidance.avoid.map((item) => (
                 <li key={item}>
-                  <i
-                    className="bi bi-x text-danger mt-1 flex-shrink-0"
-                    aria-hidden="true"
-                  />
+                  <Icon name="cross" className="text-danger mt-1" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -135,7 +131,7 @@ export default function StreamBinSelector({
         </div>
 
         <div className="mt-3 pt-3 border-top small text-muted d-flex align-items-start gap-2">
-          <i className="bi bi-info-circle-fill text-primary mt-1 flex-shrink-0" aria-hidden="true" />
+          <Icon name="info" className="text-primary mt-1" />
           <span>{selectedStream.pickupGuidance.prepTip}</span>
         </div>
       </article>

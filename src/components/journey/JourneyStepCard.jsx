@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "../common/Icon";
 
 export default function JourneyStepCard({
   step,
@@ -32,7 +33,7 @@ export default function JourneyStepCard({
         <div className="pj-step-card__media">
           {imgFailed ? (
             <div className="pj-media-fallback" role="img" aria-label={step.alt}>
-              <i className="bi bi-image fs-4" aria-hidden="true" />
+              <Icon name="image" className="fs-4" />
               <span>{step.label}</span>
             </div>
           ) : (

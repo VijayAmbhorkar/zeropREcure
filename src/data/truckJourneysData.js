@@ -25,7 +25,7 @@ export const TRUCK_JOURNEYS = [
     title: "Wet Waste",
     badgeText: "Wet Waste Journey · Composting & Biogas",
     accentColor: "#16a34a",
-    softBg: "rgba(22, 163, 74, 0.1)",
+    softBg: "#ecfdf5",
     truckImage: GreenTruck,
     truckAlt:
       "Realistic pREcure green garbage collection truck for wet organic waste",
@@ -60,7 +60,7 @@ export const TRUCK_JOURNEYS = [
     title: "Dry Waste",
     badgeText: "Dry Waste Journey · Material Recovery & Recycling",
     accentColor: "#0284c7",
-    softBg: "rgba(2, 132, 199, 0.1)",
+    softBg: "#f0f9ff",
     truckImage: BlueTruck,
     truckAlt:
       "Realistic pREcure blue garbage collection truck for dry recyclable waste",
@@ -95,7 +95,7 @@ export const TRUCK_JOURNEYS = [
     title: "Sanitary Waste",
     badgeText: "Sanitary Waste Journey · Authorized Safe Treatment",
     accentColor: "#dc2626",
-    softBg: "rgba(220, 38, 38, 0.1)",
+    softBg: "#fef2f2",
     truckImage: RedTruck,
     truckAlt:
       "Realistic pREcure red garbage collection truck for sanitary and hygiene waste",
@@ -130,7 +130,7 @@ export const TRUCK_JOURNEYS = [
     title: "General Waste",
     badgeText: "General Waste Journey · Controlled Residual Handling",
     accentColor: "#1f2937",
-    softBg: "rgba(31, 41, 55, 0.09)",
+    softBg: "#f3f4f6",
     truckImage: BlackTruck,
     truckAlt:
       "Realistic pREcure black garbage collection truck for general residual waste",

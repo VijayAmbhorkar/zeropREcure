@@ -1,3 +1,5 @@
+import Icon from "../common/Icon";
+
 export default function SortingFeedback({ feedback }) {
   if (!feedback) return null;
 
@@ -11,11 +13,9 @@ export default function SortingFeedback({ feedback }) {
       role="status"
       aria-live="polite"
     >
-      <i
-        className={`bi ${
-          isSuccess ? "bi-check-circle-fill text-success" : "bi-info-circle-fill text-warning"
-        } mt-1 flex-shrink-0`}
-        aria-hidden="true"
+      <Icon
+        name={isSuccess ? "check-circle-fill" : "info"}
+        className={`mt-1 flex-shrink-0 ${isSuccess ? "text-success" : "text-warning"}`}
       />
       <span>{feedback.message}</span>
     </div>

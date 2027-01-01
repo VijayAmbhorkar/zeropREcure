@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { BRAND_INFO, ROUTES, WASTE_STREAMS } from "../../data/siteConfig";
+import { BRAND_INFO, CONTACT_INFO, ROUTES } from "../../data/siteConfig";
 
 function upsertMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -45,8 +45,8 @@ export default function PageMeta({
   title,
   description,
   canonicalPath,
-  serviceSchema = false,
   robots = "index,follow",
+  structuredData = [],
 }) {
   const { pathname } = useLocation();
 
@@ -93,7 +93,7 @@ export default function PageMeta({
     });
     upsertMeta('meta[property="og:site_name"]', {
       property: "og:site_name",
-      content: `${BRAND_INFO.shortName} — ${BRAND_INFO.legalName}`,
+      content: `${BRAND_INFO.shortName} — Surat, Gujarat`,
     });
     upsertMeta('meta[property="og:image"]', {
       property: "og:image",
@@ -113,19 +113,30 @@ export default function PageMeta({
         "@type": "Organization",
         "@id": `${baseOrigin}/#organization`,
         name: BRAND_INFO.legalName,
+        legalName: BRAND_INFO.legalName,
         alternateName: BRAND_INFO.shortName,
         url: `${baseOrigin}/`,
         logo: `${baseOrigin}/company-logo.webp`,
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: BRAND_INFO.region,
+        telephone: `+91${CONTACT_INFO.phone}`,
+        email: CONTACT_INFO.email,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Surat",
+          addressRegion: "Gujarat",
+          addressCountry: "IN",
         },
+        areaServed: [
+          {
+            "@type": "AdministrativeArea",
+            name: BRAND_INFO.region,
+          },
+        ],
       },
       {
         "@type": "WebSite",
         "@id": `${baseOrigin}/#website`,
         url: `${baseOrigin}/`,
-        name: `${BRAND_INFO.shortName} — ${BRAND_INFO.legalName}`,
+        name: `${BRAND_INFO.shortName} — Surat, Gujarat`,
         publisher: { "@id": `${baseOrigin}/#organization` },
       },
       {
@@ -137,38 +148,11 @@ export default function PageMeta({
         isPartOf: { "@id": `${baseOrigin}/#website` },
         about: { "@id": `${baseOrigin}/#organization` },
       },
+      ...structuredData,
     ];
 
-    if (serviceSchema) {
-      graph.push({
-        "@type": "Service",
-        "@id": `${canonicalUrl}#service`,
-        name: `${BRAND_INFO.shortName} Segregated Doorstep Waste PickUp`,
-        serviceType:
-          "QR-Tracked Four-Stream Waste Collection & BWG Compliance",
-        provider: { "@id": `${baseOrigin}/#organization` },
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: BRAND_INFO.region,
-        },
-        url: canonicalUrl,
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Four-Stream Segregated Waste Categories",
-          itemListElement: WASTE_STREAMS.map((stream) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: `${stream.name} (${stream.badge})`,
-              description: stream.shortDescription,
-            },
-          })),
-        },
-      });
-    }
-
     upsertStructuredData(graph);
-  }, [title, description, canonicalPath, pathname, serviceSchema, robots]);
+  }, [title, description, canonicalPath, pathname, robots, structuredData]);
 
   return null;
 }

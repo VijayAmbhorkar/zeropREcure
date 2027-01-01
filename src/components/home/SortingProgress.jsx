@@ -1,3 +1,5 @@
+import Icon from "../common/Icon";
+
 export default function SortingProgress({
   sortedCount,
   totalCount,
@@ -35,7 +37,7 @@ export default function SortingProgress({
           onClick={onReset}
           data-cursor="link"
         >
-          <i className="bi bi-arrow-counterclockwise" aria-hidden="true" />
+          <Icon name="arrow-counterclockwise" />
           <span>Reset</span>
         </button>
       )}

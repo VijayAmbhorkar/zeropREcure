@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# REPLACE_WITH_DOMAIN with the production Hostinger or Vercel domain.
-Sitemap: https://REPLACE_WITH_DOMAIN/sitemap.xml
+Sitemap: https://precure.in/sitemap.xml

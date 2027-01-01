@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Icon from "../common/Icon";
 import { useWasteSorting } from "../../hooks/useWasteSorting";
 import SortingTray from "./SortingTray";
 import WasteBins from "./WasteBins";
@@ -220,7 +221,7 @@ export default function HomeHero() {
 
           <div className="home-hero__instruction-bar">
             <span className="home-hero__instruction-pill">
-              <i className="bi bi-stars text-success" aria-hidden="true" />
+              <Icon name="stars" className="text-success" />
               <span className="d-none d-lg-inline">
                 Drag waste items into their matching bins.
               </span>

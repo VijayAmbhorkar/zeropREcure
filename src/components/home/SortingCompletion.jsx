@@ -1,3 +1,5 @@
+import Icon from "../common/Icon";
+
 export default function SortingCompletion({
   sortedCount,
   totalCount,
@@ -8,7 +10,7 @@ export default function SortingCompletion({
   return (
     <div className="sorting-completion text-center">
       <div className="sorting-completion__icon" aria-hidden="true">
-        <i className="bi bi-patch-check-fill" />
+        <Icon name="patch-check" />
       </div>
 
       <div className="mb-2">
@@ -27,7 +29,7 @@ export default function SortingCompletion({
 
       {fact && (
         <div className="sorting-completion__fact d-flex align-items-start gap-2 text-start">
-          <i className="bi bi-lightbulb-fill text-success mt-1 flex-shrink-0" aria-hidden="true" />
+          <Icon name="lightbulb" className="text-success mt-1 flex-shrink-0" />
           <span>{fact}</span>
         </div>
       )}
@@ -48,7 +50,7 @@ export default function SortingCompletion({
           data-cursor="link"
         >
           <span>Continue Exploring</span>
-          <i className="bi bi-arrow-down" aria-hidden="true" />
+          <Icon name="arrow-down" />
         </a>
       </div>
     </div>

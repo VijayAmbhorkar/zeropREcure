@@ -6,8 +6,8 @@ import {
 import { useWasteProcessAnimation } from "../../hooks/useWasteProcessAnimation";
 import MRFPlant from "./MRFPlant";
 import ProcessFlow from "./ProcessFlow";
-import RecoveryOutput from "./RecoveryOutput";
 import WasteStreamSelector from "./WasteStreamSelector";
+import Icon from "../common/Icon";
 
 export default function WasteTransformationSection() {
   const [activeStreamId, setActiveStreamId] = useState(
@@ -76,7 +76,7 @@ export default function WasteTransformationSection() {
         {/* Section Header */}
         <div className="mrf-header text-center mx-auto">
           <span className="mrf-eyebrow">
-            <i className="bi bi-gear-wide-connected" aria-hidden="true" />
+            <Icon name="gear" />
             <span>Material Recovery Facility</span>
           </span>
           <h2 id="mrf-section-heading" className="mrf-heading">
@@ -125,8 +125,6 @@ export default function WasteTransformationSection() {
             activeStage={activeStage}
             onSelectStage={handleSelectStage}
           />
-
-          <RecoveryOutput stream={activeStream} />
         </div>
       </div>
     </section>

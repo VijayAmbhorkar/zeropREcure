@@ -1,3 +1,5 @@
+import Icon from "../common/Icon";
+
 export default function WasteItem({
   item,
   binName,
@@ -14,7 +16,7 @@ export default function WasteItem({
         aria-label={`${item.name} sorted into ${binName}`}
       >
         <div className="waste-item-sorted-check" aria-hidden="true">
-          <i className="bi bi-check-lg" />
+          <Icon name="check" />
         </div>
         <h3 className="waste-item-name mb-0">{item.name}</h3>
         <span className="waste-item-sorted-bin">Sorted &middot; {binName}</span>

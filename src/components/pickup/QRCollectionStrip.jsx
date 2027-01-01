@@ -1,4 +1,5 @@
 import { PICKUP_STEPS } from "../../data/siteConfig";
+import Icon from "../common/Icon";
 
 export default function QRCollectionStrip() {
   return (
@@ -19,7 +20,7 @@ export default function QRCollectionStrip() {
             <div className="col-12 col-md-4" key={item.step}>
               <article className="pickup-step-card d-flex align-items-start gap-3">
                 <div className="pickup-step-card__icon" aria-hidden="true">
-                  <i className={`bi ${item.icon}`} />
+                  <Icon name={item.icon} />
                 </div>
                 <div>
                   <span className="small fw-bold text-success d-block mb-1">

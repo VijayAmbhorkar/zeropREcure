@@ -1,3 +1,5 @@
+import Icon from "../common/Icon";
+
 export default function ProcessFlow({
   stream,
   activeStage,
@@ -8,7 +10,7 @@ export default function ProcessFlow({
       <div className="mrf-process-card__top">
         <div className="mrf-conveyor-header">
           <span className="mrf-conveyor-label">
-            <i className="bi bi-arrow-repeat" aria-hidden="true" />
+            <Icon name="arrow-repeat" />
             <span>{stream.conveyorLabel}</span>
           </span>
           <span className="mrf-conveyor-hint">

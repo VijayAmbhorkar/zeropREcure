@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { TRUCK_JOURNEYS } from "../../data/truckJourneysData";
 // import JourneyProgress from "./JourneyProgress";
 import TruckJourneySection from "./TruckJourneySection";
+import Icon from "../common/Icon";
 
 export default function JourneysStack() {
   const [, setActiveStreamId] = useState(TRUCK_JOURNEYS[0].id);
@@ -58,7 +59,7 @@ export default function JourneysStack() {
       <div className="container">
         <div className="pj-intro text-center mx-auto">
           <span className="pj-intro__eyebrow">
-            <i className="bi bi-leaf-fill text-success" aria-hidden="true" />
+            <Icon name="leaf" className="text-success" />
             <span>Waste Journey</span>
           </span>
           <p id="waste-journey-intro" className="pj-intro__heading">

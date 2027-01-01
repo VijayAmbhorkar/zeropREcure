@@ -26,14 +26,14 @@
   background-color: #ffffff;
   border: 1px solid rgba(22, 163, 74, 0.22);
   color: var(--precure-green);
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   margin-bottom: 0.75rem;
 }
 
 .pj-intro__heading {
-  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  font-size: var(--fs-h2);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -42,7 +42,7 @@
 }
 
 .pj-intro__subtitle {
-  font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+  font-size: var(--fs-body);
   color: var(--precure-text-muted);
   margin-bottom: 0;
 }
@@ -116,7 +116,7 @@
   background: transparent;
   border-radius: 999px;
   padding: 0.28rem 0.72rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-caption);
   font-weight: 600;
   color: var(--precure-text-muted);
   white-space: nowrap;
@@ -195,7 +195,7 @@
   border-radius: 999px;
   background-color: var(--journey-accent, #16a34a);
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   letter-spacing: 0.01em;
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
@@ -209,7 +209,7 @@
 }
 
 .pj-journey-title {
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-size: var(--fs-h3);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
@@ -390,7 +390,7 @@
   justify-content: center;
   background-color: var(--step-accent, var(--precure-green));
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: var(--fs-caption);
   font-weight: 800;
   margin-top: 0.1rem;
 }
@@ -400,7 +400,7 @@
 }
 
 .pj-step-card__title {
-  font-size: 0.96rem;
+  font-size: var(--fs-card-title);
   font-weight: 700;
   color: #0f172a;
   line-height: 1.25;
@@ -408,7 +408,7 @@
 }
 
 .pj-step-card__caption {
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   color: var(--precure-text-muted);
   line-height: 1.4;
   margin: 0;
@@ -454,7 +454,7 @@
   padding: 0.75rem;
   text-align: center;
   color: var(--precure-text-muted);
-  font-size: 0.76rem;
+  font-size: var(--fs-caption);
   font-weight: 600;
   background-color: #f1f5f9;
 }
@@ -484,7 +484,7 @@
   border-radius: 999px;
   background-color: var(--journey-soft, rgba(22, 163, 74, 0.08));
   color: #0f172a;
-  font-size: 0.86rem;
+  font-size: var(--fs-small);
   font-weight: 700;
 }
 
@@ -506,7 +506,7 @@
   min-height: 44px;
   border-radius: 999px;
   padding: 0.5rem 1.05rem;
-  font-size: 0.86rem;
+  font-size: var(--fs-button);
   font-weight: 600;
   color: #1f2937;
   background-color: #f8fafc;
@@ -526,7 +526,7 @@
   justify-content: center;
   border-radius: 999px;
   padding: 0.5rem 1.15rem;
-  font-size: 0.88rem;
+  font-size: var(--fs-button);
   font-weight: 700;
   white-space: nowrap;
   color: #ffffff;
@@ -542,7 +542,7 @@
     color 0.2s ease;
 }
 
-.pj-know-more-btn .bi-arrow-right {
+.pj-know-more-btn .react-icon--arrow-right {
   display: inline-block;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -559,8 +559,8 @@
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
 }
 
-.pj-know-more-btn:hover .bi-arrow-right,
-.pj-know-more-btn:focus-visible .bi-arrow-right {
+.pj-know-more-btn:hover .react-icon--arrow-right,
+.pj-know-more-btn:focus-visible .react-icon--arrow-right {
   transform: translateX(5px);
 }
 
@@ -643,7 +643,7 @@
   .pj-progress-segment,
   .pj-replay-btn,
   .pj-know-more-btn,
-  .pj-know-more-btn .bi-arrow-right {
+  .pj-know-more-btn .react-icon--arrow-right {
     transform: none;
     transition: none;
   }

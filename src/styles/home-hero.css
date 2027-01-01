@@ -81,7 +81,7 @@
   background-color: #ffffff;
   border: 1px solid rgba(22, 163, 74, 0.22);
   color: var(--precure-green);
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.015em;
   box-shadow: 0 2px 10px rgba(22, 163, 74, 0.07);
@@ -95,7 +95,7 @@
 }
 
 .home-hero__title {
-  font-size: 38px;
+  font-size: var(--fs-h1);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.12;
@@ -104,7 +104,7 @@
 }
 
 .home-hero__desc {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--precure-text-muted);
   max-width: 650px;
   margin-inline: auto;
@@ -117,7 +117,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem 1rem;
-  font-size: 0.86rem;
+  font-size: var(--fs-small);
   color: var(--precure-text);
 }
 
@@ -137,7 +137,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
-  font-size: 0.86rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--precure-text-muted);
   text-decoration: none;

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import CTASection from "../components/common/CTASection";
+import BWGEligibilityModal from "../components/common/BWGEligibilityModal";
 import PageMeta from "../components/common/PageMeta";
-import BWGEligibilityModal from "../components/pickup/BWGEligibilityModal";
 import DispatchProofSection from "../components/pickup/DispatchProofSection";
 import PickupHero from "../components/pickup/PickupHero";
 import PickupScheduleForm from "../components/pickup/PickupScheduleForm";
@@ -20,14 +19,23 @@ import {
 export default function PickUpYourWaste() {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlStream = resolveStreamId(searchParams.get("stream"));
+  const isBwgFromUrl = searchParams.get("bwg") === "1";
 
   const [selectedStreamId, setSelectedStreamId] = useState(urlStream);
-  const [quantity, setQuantity] = useState(PICKUP_QUANTITY_OPTIONS[0].value);
+  const [quantity, setQuantity] = useState(() =>
+    isBwgFromUrl ? "100kg-plus" : PICKUP_QUANTITY_OPTIONS[0].value
+  );
   const [isEligibilityOpen, setIsEligibilityOpen] = useState(false);
 
   useEffect(() => {
     setSelectedStreamId(urlStream);
   }, [urlStream]);
+
+  useEffect(() => {
+    if (isBwgFromUrl) {
+      setQuantity("100kg-plus");
+    }
+  }, [isBwgFromUrl]);
 
   const handleSelectStream = useCallback(
     (streamId) => {
@@ -56,10 +64,9 @@ export default function PickUpYourWaste() {
   return (
     <>
       <PageMeta
-        title="PickUp Your Waste | pREcure — Zero Waste India Management (MH) Pvt Ltd"
-        description="Schedule QR-tracked doorstep waste pickup for Wet, Dry, Sanitary, and General bins with pREcure by Zero Waste India Management (MH) Pvt Ltd."
+        title="Schedule Waste Pickup in Surat | pREcure"
+        description="Schedule QR-tracked doorstep pickup for wet, dry, sanitary, and general waste in Surat, Gujarat with pREcure."
         canonicalPath={ROUTES.PICKUP_YOUR_WASTE}
-        serviceSchema
       />
 
       <PickupHero onOpenEligibility={() => setIsEligibilityOpen(true)} />
@@ -100,15 +107,6 @@ export default function PickUpYourWaste() {
       <DispatchProofSection />
 
       <TestimonialsSection />
-
-      <CTASection
-        title="Want to Practice Sorting First?"
-        description="Return to the interactive Waste Guide tray to test which bin holds each household waste item."
-        primaryLabel="Open Waste Guide"
-        primaryTo={ROUTES.HOME}
-        secondaryLabel="Where Waste Goes"
-        secondaryTo={ROUTES.WHERE_WASTE_GOES}
-      />
 
       <BWGEligibilityModal
         isOpen={isEligibilityOpen}

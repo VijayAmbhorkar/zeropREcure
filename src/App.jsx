@@ -11,7 +11,6 @@ import Home from "./pages/Home";
 const PickUpYourWaste = lazy(() => import("./pages/PickUpYourWaste"));
 const WhereWasteGoes = lazy(() => import("./pages/WhereWasteGoes"));
 const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
 
 export default function App() {
   const [appReady, setAppReady] = useState(false);
@@ -95,7 +94,6 @@ export default function App() {
             />
             <Route path={ROUTES.WHERE_WASTE_GOES} element={<WhereWasteGoes />} />
             <Route path={ROUTES.ABOUT} element={<About />} />
-            <Route path={ROUTES.CONTACT} element={<Contact />} />
             <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
           </Routes>
         </Suspense>

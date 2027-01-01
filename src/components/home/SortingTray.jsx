@@ -2,6 +2,7 @@ import SortingCompletion from "./SortingCompletion";
 import SortingFeedback from "./SortingFeedback";
 import SortingProgress from "./SortingProgress";
 import WasteItem from "./WasteItem";
+import Icon from "../common/Icon";
 
 export default function SortingTray({
   items,
@@ -32,7 +33,7 @@ export default function SortingTray({
       <div className="sorting-tray-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div className="d-flex align-items-center gap-3">
           <div className="sorting-tray-icon" aria-hidden="true">
-            <i className="bi bi-box-seam" />
+            <Icon name="box" />
           </div>
           <div>
             <h2 className="sorting-tray-title">Sorting Tray</h2>
@@ -57,7 +58,7 @@ export default function SortingTray({
           aria-live="polite"
         >
           <span>
-            <i className="bi bi-hand-index-thumb me-2 text-primary" aria-hidden="true" />
+            <Icon name="hand" className="me-2 text-primary" />
             <strong>{selectedItem.name}</strong> selected &mdash; Now select the correct dustbin.
           </span>
         </div>

@@ -2,6 +2,7 @@ import mrfFacilityImg from "../../assets/images/mrf/mrf-facility.webp";
 import DroneAnimation from "./DroneAnimation";
 import MachineHotspots from "./MachineHotspots";
 import MachineInfoPanel from "./MachineInfoPanel";
+import Icon from "../common/Icon";
 
 const FACILITY_WIDTH = 1344;
 const FACILITY_HEIGHT = 756;
@@ -98,7 +99,7 @@ export default function MRFPlant({
 
         <figcaption className="mrf-facility-caption">
           <span className="mrf-facility-caption__badge">
-            <i className="bi bi-cpu" aria-hidden="true" />
+            <Icon name="cpu" />
             {stream.bayLabel}
           </span>
           <span className="mrf-facility-caption__text">

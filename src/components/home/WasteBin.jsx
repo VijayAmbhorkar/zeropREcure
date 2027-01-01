@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Icon from "../common/Icon";
 import { getPickupPath } from "../../data/siteConfig";
 
 export default function WasteBin({
@@ -84,7 +85,7 @@ export default function WasteBin({
         aria-label={`Schedule ${bin.name} pickup`}
       >
         <span>PickUp {bin.shortLabel}</span>
-        <i className="bi bi-arrow-right-short fs-6 lh-1" aria-hidden="true" />
+        <Icon name="arrow-right-short" className="fs-6 lh-1" />
       </Link>
     </div>
   );

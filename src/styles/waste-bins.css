@@ -160,7 +160,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.7rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   padding: 0.22rem 0.62rem;
   border-radius: 999px;
@@ -177,14 +177,14 @@
 }
 
 .waste-bin-title {
-  font-size: 0.96rem;
+  font-size: var(--fs-card-title);
   font-weight: 700;
   color: var(--precure-navy);
   margin: 0;
 }
 
 .waste-bin-desc {
-  font-size: 13px;
+  font-size: var(--fs-small);
   color: var(--precure-text-muted);
   line-height: 1.38;
   margin-bottom: 0;
@@ -194,7 +194,7 @@
   position: absolute;
   top: 0.55rem;
   right: 0.55rem;
-  font-size: 0.68rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   color: var(--bin-accent, var(--precure-green));
   background: rgba(255, 255, 255, 0.95);
@@ -223,7 +223,7 @@
   min-height: 36px;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   text-decoration: none;
   color: var(--bin-accent, var(--precure-charcoal));

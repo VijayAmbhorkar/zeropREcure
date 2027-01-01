@@ -13,7 +13,7 @@ export default function TestimonialsSection() {
             Trusted by Housing Societies &amp; Campuses
           </h2>
           <p className="small text-muted mb-0">
-            How residential committees and facility teams across Maharashtra maintain clean
+            How residential committees and facility teams in Surat maintain clean
             four-stream compliance.
           </p>
         </div>

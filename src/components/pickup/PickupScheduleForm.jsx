@@ -1,5 +1,7 @@
 import { useState } from "react";
+import Icon from "../common/Icon";
 import { PICKUP_SLOT_OPTIONS } from "../../data/siteConfig";
+import { openWhatsApp } from "../../utils/whatsapp";
 
 const INITIAL_FORM = {
   name: "",
@@ -85,6 +87,19 @@ export default function PickupScheduleForm({
       quantityLabel: quantityObj.label,
       slotLabel: slotObj.label,
     });
+    openWhatsApp(
+      {
+        Name: formValues.name.trim(),
+        Phone: `+91 ${normalizePhone(formValues.phone)}`,
+        Address: formValues.address.trim(),
+        "Pin Code": formValues.pincode.trim(),
+        "Waste Stream": selectedStream.name,
+        Quantity: quantityObj.label,
+        "Pickup Slot": slotObj.label,
+        "Request Reference": generatedRef,
+      },
+      "Pickup Request",
+    );
   };
 
   const handleReset = () => {
@@ -120,7 +135,7 @@ export default function PickupScheduleForm({
       {bookingRef ? (
         <div className="p-3 rounded-4 bg-light border" role="status" aria-live="polite">
           <div className="d-flex align-items-center gap-2 text-success fw-bold mb-2">
-            <i className="bi bi-patch-check-fill fs-5" aria-hidden="true" />
+            <Icon name="patch-check" className="fs-5" />
             <span>PickUp Request Logged ({bookingRef.id})</span>
           </div>
           <p className="small text-muted mb-3">
@@ -128,7 +143,7 @@ export default function PickupScheduleForm({
             during your selected window.
           </p>
           <dl className="row small mb-3 g-2">
-            <dt className="col-5 text-muted">Contact</dt>
+            <dt className="col-5 text-muted">Coordinator</dt>
             <dd className="col-7 mb-0 fw-semibold">
               {bookingRef.name} (+91 {bookingRef.phone})
             </dd>
@@ -198,7 +213,7 @@ export default function PickupScheduleForm({
                 inputMode="numeric"
                 maxLength={6}
                 className={`form-control ${errors.pincode ? "is-invalid" : ""}`}
-                placeholder="e.g. 411001"
+                placeholder="e.g. 395001"
                 value={formValues.pincode}
                 onChange={handleFieldChange("pincode")}
                 required
@@ -298,7 +313,7 @@ export default function PickupScheduleForm({
                 data-cursor="link"
               >
                 <span>Confirm {selectedStream.shortLabel} PickUp</span>
-                <i className="bi bi-arrow-right" aria-hidden="true" />
+                <Icon name="arrow-right" />
               </button>
             </div>
           </div>

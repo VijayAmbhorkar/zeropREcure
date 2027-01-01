@@ -45,14 +45,14 @@
   background-color: #ffffff;
   border: 1px solid rgba(2, 132, 199, 0.24);
   color: var(--precure-blue);
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   margin-bottom: 0.75rem;
 }
 
 .mrf-heading {
-  font-size: clamp(1.55rem, 3.1vw, 2.4rem);
+  font-size: var(--fs-h2);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.16;
@@ -61,7 +61,7 @@
 }
 
 .mrf-subtitle {
-  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  font-size: var(--fs-body);
   color: var(--precure-text-muted);
   margin-bottom: 1rem;
 }
@@ -80,7 +80,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
+  font-size: var(--fs-caption);
   font-weight: 600;
   color: var(--precure-text-muted);
   background-color: rgba(241, 245, 249, 0.85);
@@ -139,7 +139,7 @@
   border: 1.5px solid var(--precure-border);
   background-color: #f8fafc;
   color: var(--precure-text);
-  font-size: 0.84rem;
+  font-size: var(--fs-button);
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -298,7 +298,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: clamp(0.62rem, 0.95vw, 0.72rem);
+  font-size: var(--fs-micro);
   font-weight: 800;
   color: var(--mrf-accent, var(--precure-green));
   line-height: 1.2;
@@ -313,7 +313,7 @@
 }
 
 .mrf-arrival-dock__bay {
-  font-size: clamp(0.58rem, 0.85vw, 0.68rem);
+  font-size: var(--fs-micro);
   font-weight: 600;
   color: var(--precure-text-muted);
   line-height: 1.2;
@@ -507,7 +507,7 @@
 }
 
 .mrf-hotspot-btn__num {
-  font-size: clamp(0.62rem, 0.9vw, 0.74rem);
+  font-size: var(--fs-micro);
   font-weight: 800;
   line-height: 1;
 }
@@ -541,7 +541,7 @@
 }
 
 .mrf-info-panel__step {
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
   font-weight: 800;
   color: #ffffff;
   background-color: var(--mrf-accent, var(--precure-green));
@@ -550,13 +550,13 @@
 }
 
 .mrf-info-panel__bay {
-  font-size: 0.72rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   color: var(--precure-text-muted);
 }
 
 .mrf-info-panel__title {
-  font-size: 0.92rem;
+  font-size: var(--fs-card-title);
   font-weight: 800;
   color: var(--precure-navy);
   margin-bottom: 0.22rem;
@@ -564,7 +564,7 @@
 }
 
 .mrf-info-panel__desc {
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   color: var(--precure-text-muted);
   line-height: 1.42;
   margin-bottom: 0.55rem;
@@ -586,7 +586,7 @@
 
 .mrf-io-chip__label {
   display: block;
-  font-size: 0.64rem;
+  font-size: var(--fs-micro);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -595,7 +595,7 @@
 
 .mrf-io-chip__value {
   display: block;
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--precure-navy);
   line-height: 1.28;
@@ -610,7 +610,7 @@
   padding: 0.65rem 0.95rem;
   background-color: #ffffff;
   border-top: 1px solid var(--precure-border);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--precure-text-muted);
 }
 
@@ -620,7 +620,7 @@
   gap: 0.38rem;
   font-weight: 700;
   color: var(--mrf-accent, var(--precure-green));
-  background-color: var(--mrf-soft, rgba(22, 163, 74, 0.1));
+  background-color: var(--mrf-soft, var(--color-wet-soft));
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
 }
@@ -653,7 +653,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   color: var(--precure-navy);
 }
@@ -663,7 +663,7 @@
 }
 
 .mrf-conveyor-hint {
-  font-size: 0.75rem;
+  font-size: var(--fs-caption);
   color: var(--precure-text-muted);
 }
 
@@ -773,7 +773,7 @@
   border: 1px solid var(--precure-border);
   background-color: #ffffff;
   color: var(--precure-text);
-  font-size: 0.78rem;
+  font-size: var(--fs-button);
   font-weight: 600;
   transition:
     border-color 0.2s ease,
@@ -787,7 +787,7 @@
 
 .mrf-stage-pill.is-active {
   border-color: var(--mrf-accent, var(--precure-green));
-  background-color: var(--mrf-soft, rgba(22, 163, 74, 0.1));
+  background-color: var(--mrf-soft, var(--color-wet-soft));
   color: var(--precure-navy);
   font-weight: 700;
 }
@@ -798,7 +798,7 @@
   border-radius: 50%;
   background-color: var(--precure-navy);
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: var(--fs-caption);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -826,7 +826,7 @@
 }
 
 .mrf-stage-detail__badge {
-  font-size: 0.74rem;
+  font-size: var(--fs-caption);
   font-weight: 800;
   color: #ffffff;
   background-color: var(--mrf-accent, var(--precure-green));
@@ -841,14 +841,14 @@
 }
 
 .mrf-stage-detail__title {
-  font-size: 1rem;
+  font-size: var(--fs-card-title);
   font-weight: 700;
   color: var(--precure-navy);
   margin-bottom: 0.2rem;
 }
 
 .mrf-stage-detail__desc {
-  font-size: 0.84rem;
+  font-size: var(--fs-small);
   color: var(--precure-text-muted);
   margin-bottom: 0;
 }
@@ -857,122 +857,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   color: var(--precure-text);
   min-width: 0;
-}
-
-/* Recovery Output Card */
-.mrf-output-card {
-  margin-top: 1rem;
-  padding: clamp(0.85rem, 1.8vw, 1.2rem);
-  border-radius: 18px;
-  border: 1px solid var(--precure-border);
-  background: linear-gradient(
-    135deg,
-    var(--mrf-soft, rgba(22, 163, 74, 0.08)) 0%,
-    #ffffff 65%
-  );
-  min-width: 0;
-}
-
-.mrf-output-card__media {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--precure-border);
-  background-color: #e2e8f0;
-}
-
-.mrf-output-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.mrf-output-card__badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--mrf-accent, var(--precure-green));
-  margin-bottom: 0.25rem;
-}
-
-.mrf-output-card__title {
-  font-size: clamp(1rem, 1.6vw, 1.18rem);
-  font-weight: 800;
-  color: var(--precure-navy);
-  margin-bottom: 0.3rem;
-}
-
-.mrf-output-card__summary {
-  font-size: 0.84rem;
-  color: var(--precure-text-muted);
-  margin-bottom: 0.55rem;
-}
-
-.mrf-output-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.38rem;
-}
-
-.mrf-output-tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--precure-navy);
-  background-color: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--precure-border);
-  border-radius: 999px;
-  padding: 0.18rem 0.6rem;
-}
-
-.mrf-explore-btn {
-  width: 236px;
-  min-width: 236px;
-  max-width: 236px;
-  min-height: 44px;
-  border-radius: 999px;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--mrf-accent, var(--precure-green));
-  border: 1px solid var(--mrf-accent, var(--precure-green));
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-  overflow: hidden;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition:
-    transform 0.2s ease,
-    filter 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.mrf-explore-btn .bi-arrow-right {
-  display: inline-block;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mrf-explore-btn:hover,
-.mrf-explore-btn:focus,
-.mrf-explore-btn:focus-visible,
-.mrf-explore-btn:active {
-  color: #ffffff;
-  background-color: var(--mrf-accent, var(--precure-green));
-  border-color: var(--mrf-accent, var(--precure-green));
-  filter: brightness(0.92);
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
-}
-
-.mrf-explore-btn:hover .bi-arrow-right,
-.mrf-explore-btn:focus-visible .bi-arrow-right {
-  transform: translateX(5px);
 }
 
 /* Mobile Tuning (320px - 575px) */
@@ -988,7 +875,7 @@
 
   .mrf-stream-tab {
     padding: 0.45rem 0.75rem;
-    font-size: 0.78rem;
+    font-size: var(--fs-button);
   }
 
   .mrf-plant-figure {
@@ -1018,17 +905,11 @@
 
   .mrf-facility-caption {
     padding: 0.55rem 0.7rem;
-    font-size: 0.74rem;
+    font-size: var(--fs-caption);
   }
 
   .mrf-info-panel__io {
     grid-template-columns: 1fr;
-  }
-
-  .mrf-explore-btn {
-    width: 224px;
-    min-width: 224px;
-    max-width: 224px;
   }
 }
 
@@ -1048,9 +929,7 @@
   .mrf-arrival-dock.is-arrived,
   .mrf-hotspot-btn,
   .mrf-info-panel--floating,
-  .mrf-stream-tab,
-  .mrf-explore-btn,
-  .mrf-explore-btn .bi-arrow-right {
+  .mrf-stream-tab {
     transform: none;
     transition: none;
   }

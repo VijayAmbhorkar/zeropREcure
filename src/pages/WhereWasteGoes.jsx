@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
-import CTASection from "../components/common/CTASection";
 import PageMeta from "../components/common/PageMeta";
+import Icon from "../components/common/Icon";
 import SectionHeading from "../components/common/SectionHeading";
 import {
   ROUTES,
@@ -13,7 +13,9 @@ export default function WhereWasteGoes() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawStream = searchParams.get("stream");
   const normalized = rawStream ? rawStream.trim().toLowerCase() : "";
-  const activeStreamId = VALID_STREAM_IDS.includes(normalized) ? normalized : null;
+  const activeStreamId = VALID_STREAM_IDS.includes(normalized)
+    ? normalized
+    : null;
 
   const handleFilterStream = (streamId) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -28,13 +30,13 @@ export default function WhereWasteGoes() {
   return (
     <>
       <PageMeta
-        title="Where Waste Goes | pREcure — Zero Waste India Management (MH) Pvt Ltd"
-        description="Track the downstream journey of wet, dry, sanitary, and general waste streams across composting, MRF recycling, and safe treatment with pREcure."
+        title="Where Waste Goes in Surat | pREcure"
+        description="See how pREcure routes wet, dry, sanitary, and general waste to composting, material recovery, and safe treatment in Surat, Gujarat."
         canonicalPath={ROUTES.WHERE_WASTE_GOES}
       />
 
-      <section className="py-5">
-        <div className="container py-3">
+      <section className="container" style={{ paddingBlock: "25px" }}>
+        <div>
           <SectionHeading
             as="h1"
             eyebrow="Transparent Waste Tech"
@@ -81,7 +83,7 @@ export default function WhereWasteGoes() {
             })}
           </div>
 
-          <div className="row g-4">
+          <div className="row g-4 p-0">
             {WASTE_STREAMS.map((stream) => {
               const isHighlighted = activeStreamId === stream.id;
               return (
@@ -121,11 +123,18 @@ export default function WhereWasteGoes() {
                             color: stream.accentColor,
                           }}
                         >
-                          <span className="waste-bin-badge__dot" aria-hidden="true" />
+                          <span
+                            className="waste-bin-badge__dot"
+                            aria-hidden="true"
+                          />
                           {stream.name}
                         </span>
-                        <h2 className="h5 fw-bold mb-2">{stream.destination}</h2>
-                        <p className="text-muted small mb-0">{stream.destinationDetail}</p>
+                        <h2 className="h5 fw-bold mb-2">
+                          {stream.destination}
+                        </h2>
+                        <p className="text-muted small mb-0">
+                          {stream.destinationDetail}
+                        </p>
                       </div>
                     </div>
 
@@ -141,7 +150,7 @@ export default function WhereWasteGoes() {
                         data-cursor="link"
                       >
                         <span>PickUp {stream.shortLabel} Waste</span>
-                        <i className="bi bi-arrow-right-short fs-6 lh-1" aria-hidden="true" />
+                        <Icon name="arrow-right-short" className="fs-6 lh-1" />
                       </Link>
                     </div>
                   </article>
@@ -151,8 +160,6 @@ export default function WhereWasteGoes() {
           </div>
         </div>
       </section>
-
-      <CTASection />
     </>
   );
 }

@@ -1,5 +1,7 @@
 import pickupHeroImg from "../../assets/images/pickup/pickup-hero.jpg";
 
+import Icon from "../common/Icon";
+
 export default function PickupHero({ onOpenEligibility }) {
   return (
     <section className="pickup-hero" aria-labelledby="pickup-hero-heading">
@@ -7,8 +9,8 @@ export default function PickupHero({ onOpenEligibility }) {
         <div className="row g-4 align-items-center">
           <div className="col-12 col-lg-6">
             <span className="section-eyebrow mb-3">
-              <i className="bi bi-qr-code-scan" aria-hidden="true" />
-              <span>pREcure Doorstep Collection &middot; Maharashtra</span>
+              <Icon name="qr-scan" />
+              <span>pREcure Doorstep Collection</span>
             </span>
 
             <h1 id="pickup-hero-heading" className="pickup-hero__title mb-3">
@@ -28,7 +30,7 @@ export default function PickupHero({ onOpenEligibility }) {
                 data-cursor="link"
               >
                 <span>Schedule Doorstep PickUp</span>
-                <i className="bi bi-arrow-down-short fs-5 lh-1" aria-hidden="true" />
+                <Icon name="arrow-down-short" className="fs-5 lh-1" />
               </a>
 
               <button
@@ -37,22 +39,22 @@ export default function PickupHero({ onOpenEligibility }) {
                 onClick={onOpenEligibility}
                 data-cursor="link"
               >
-                <i className="bi bi-clipboard2-check" aria-hidden="true" />
+                <Icon name="clipboard-check" />
                 <span>Check Eligibility</span>
               </button>
             </div>
 
             <div className="d-flex flex-wrap gap-2">
               <span className="pickup-hero__trust-item">
-                <i className="bi bi-check-circle-fill text-success" aria-hidden="true" />
+                <Icon name="check-circle-fill" className="text-success" />
                 <span>4-Color Bin Sync</span>
               </span>
               <span className="pickup-hero__trust-item">
-                <i className="bi bi-truck text-primary" aria-hidden="true" />
+                <Icon name="truck" className="text-primary" />
                 <span>EV 2W &amp; Tipper Fleet</span>
               </span>
               <span className="pickup-hero__trust-item">
-                <i className="bi bi-shield-check text-danger" aria-hidden="true" />
+                <Icon name="shield-check" className="text-danger" />
                 <span>BWG Compliant Manifest</span>
               </span>
             </div>
@@ -70,7 +72,7 @@ export default function PickupHero({ onOpenEligibility }) {
                 className="pickup-hero__img"
               />
               <figcaption className="pickup-hero__media-badge">
-                <i className="bi bi-upc-scan text-success" aria-hidden="true" />
+                <Icon name="upc-scan" className="text-success" />
                 <span>Live Doorstep QR Verification &middot; 4-Stream Collection</span>
               </figcaption>
             </figure>

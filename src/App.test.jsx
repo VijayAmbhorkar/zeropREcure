@@ -8,6 +8,7 @@ import App from "./App.jsx";
 
 beforeAll(() => {
   window.scrollTo = vi.fn();
+  window.open = vi.fn();
   window.matchMedia =
     window.matchMedia ||
     function () {
@@ -33,6 +34,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+  window.open.mockClear();
   window.history.replaceState({}, "", "/");
 });
 
@@ -41,7 +43,7 @@ function renderApp(initialPath = "/") {
   return render(<App />);
 }
 
-test("navbar removes Home link, sets Waste Guide active at /, and handles PickUp Your Waste active state cleanly", async () => {
+test("navbar shows primary routes and updates the active pickup route", async () => {
   renderApp("/");
   const nav = screen.getByRole("navigation", { name: /Primary Navigation/i });
   const navScope = within(nav);
@@ -56,12 +58,7 @@ test("navbar removes Home link, sets Waste Guide active at /, and handles PickUp
   expect(pickupLink).toHaveAttribute("href", "/pickup-your-waste");
   expect(pickupLink).not.toHaveClass("active");
   expect(navScope.getByRole("link", { name: /^Where Waste Goes$/i })).toBeInTheDocument();
-  expect(navScope.getByRole("link", { name: /^About pREcure$/i })).toBeInTheDocument();
-  expect(navScope.getByRole("link", { name: /^Contact$/i })).toBeInTheDocument();
-  expect(navScope.getByRole("link", { name: /^Track Waste$/i })).toHaveAttribute(
-    "href",
-    "/where-waste-goes"
-  );
+  expect(navScope.getByRole("link", { name: /^Who We Are$/i })).toBeInTheDocument();
 
   fireEvent.click(pickupLink);
   expect(
@@ -79,7 +76,9 @@ test("renders pREcure hero heading, official logo, and all four bins with pickup
   expect(
     screen.getByRole("heading", { name: /Know Where Your Waste Goes/i })
   ).toBeInTheDocument();
-  expect(screen.getByAltText(/pREcure by Zero Waste India Management/i)).toBeInTheDocument();
+  expect(
+    screen.getByAltText(/pREcure official logo/i)
+  ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /Wet Waste bin/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /Dry Waste bin/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /Sanitary Waste bin/i })).toBeInTheDocument();
@@ -146,11 +145,6 @@ test("renders all four waste journeys linking cleanly to /pickup-your-waste?stre
   expect(journeyScope.getByRole("heading", { name: /^Sanitary Waste$/i })).toBeInTheDocument();
   expect(journeyScope.getByRole("heading", { name: /^General Waste$/i })).toBeInTheDocument();
 
-  expect(journeyScope.getByAltText(/green garbage collection truck/i)).toBeInTheDocument();
-  expect(journeyScope.getByAltText(/blue garbage collection truck/i)).toBeInTheDocument();
-  expect(journeyScope.getByAltText(/red garbage collection truck/i)).toBeInTheDocument();
-  expect(journeyScope.getByAltText(/black garbage collection truck/i)).toBeInTheDocument();
-
   const pickupLinks = journeyScope.getAllByRole("link", { name: /PickUp Your Waste/i });
   expect(pickupLinks).toHaveLength(4);
   expect(pickupLinks[0]).toHaveAttribute("href", "/pickup-your-waste?stream=wet");
@@ -159,7 +153,7 @@ test("renders all four waste journeys linking cleanly to /pickup-your-waste?stre
   expect(pickupLinks[3]).toHaveAttribute("href", "/pickup-your-waste?stream=general");
 });
 
-test("renders interactive MRF console passing ?stream= cleanly to both PickUp and WhereWasteGoes", () => {
+test("renders and operates the interactive MRF console", () => {
   const { container } = renderApp("/");
   const mrfRoot = container.querySelector("#mrf-transformation");
   expect(mrfRoot).toBeInTheDocument();
@@ -169,25 +163,7 @@ test("renders interactive MRF console passing ?stream= cleanly to both PickUp an
     mrfScope.getByRole("heading", { name: /Inside the MRF: Where Waste Becomes Resources/i })
   ).toBeInTheDocument();
 
-  expect(mrfScope.getByRole("link", { name: /PickUp Wet Waste/i })).toHaveAttribute(
-    "href",
-    "/pickup-your-waste?stream=wet"
-  );
-  expect(mrfScope.getByRole("link", { name: /Explore the Full Process/i })).toHaveAttribute(
-    "href",
-    "/where-waste-goes?stream=wet"
-  );
-
   fireEvent.click(mrfScope.getByRole("tab", { name: /Dry \/ Recyclable Waste/i }));
-  expect(mrfScope.getByRole("link", { name: /PickUp Dry Waste/i })).toHaveAttribute(
-    "href",
-    "/pickup-your-waste?stream=dry"
-  );
-  expect(mrfScope.getByRole("link", { name: /Explore the Full Process/i })).toHaveAttribute(
-    "href",
-    "/where-waste-goes?stream=dry"
-  );
-
   fireEvent.click(
     mrfScope.getByRole("button", { name: /Stage 04: Magnetic & Optical Separation/i })
   );
@@ -196,28 +172,27 @@ test("renders interactive MRF console passing ?stream= cleanly to both PickUp an
   ).toBeInTheDocument();
 });
 
-test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form, and BWG modal", async () => {
-  renderApp("/pickup-your-waste?stream=dry");
+test("renders Government Policy & Compliance section on Home and opens BWG Eligibility Modal", async () => {
+  const { container } = renderApp("/");
+  const policyRoot = container.querySelector("#government-policy");
+  expect(policyRoot).toBeInTheDocument();
 
+  const policyScope = within(policyRoot);
   expect(
-    await screen.findByRole("heading", {
-      name: /PickUp Your Waste With QR-Tracked Precision/i,
-    })
+    policyScope.getByRole("heading", { name: /Government Policy & Compliance/i })
   ).toBeInTheDocument();
-
-  const dryOptionBtn = screen.getByRole("button", { name: /Blue Dry/i });
-  expect(dryOptionBtn).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("dry");
-
-  // Click Red Sanitary bin selector -> syncs guidance and form Waste Category
-  fireEvent.click(screen.getByRole("button", { name: /Red Sanitary/i }));
-  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("sanitary");
   expect(
-    screen.getByRole("heading", { name: /Sanitary Waste: Should Be \/ Avoid Guide/i })
-  ).toBeInTheDocument();
+  policyScope.getByRole("link", { name: /Download SWM Rules PDF/i }),
+  ).toHaveAttribute("href", "/docs/swm-rules-sample.pdf");
+  expect(policyScope.getByRole("link", { name: /Download SWM Rules PDF/i })).toHaveAttribute(
+  "download",
+  "SWM-Rules-pREcure.pdf",
+  );
+  expect(policyScope.getByText(/20,000 m² and above/i)).toBeInTheDocument();
+  expect(policyScope.getByText(/40,000 L\/day/i)).toBeInTheDocument();
+  expect(policyScope.getByText(/100 kg\/day/i)).toBeInTheDocument();
 
-  // Open Check Eligibility modal and test BWG threshold evaluation
-  fireEvent.click(screen.getAllByRole("button", { name: /Check Eligibility/i })[0]);
+  fireEvent.click(policyScope.getByRole("button", { name: /Check Eligibility/i }));
   const modal = screen.getByRole("dialog");
   expect(
     within(modal).getByRole("heading", {
@@ -230,13 +205,37 @@ test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form,
   });
   expect(within(modal).getByText(/Bulk Waste Generator \(BWG\) Eligible/i)).toBeInTheDocument();
 
-  // Apply stream from modal -> selects Charcoal General & sets BWG quantity
-  fireEvent.click(within(modal).getByRole("button", { name: /Charcoal General/i }));
-  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("general");
+  fireEvent.click(within(modal).getByRole("button", { name: /Blue Dry/i }));
+  expect(
+    await screen.findByRole("heading", {
+      name: /PickUp Your Waste With QR-Tracked Precision/i,
+    })
+  ).toBeInTheDocument();
+  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("dry");
   expect(screen.getByLabelText(/Quantity/i)).toHaveValue("100kg-plus");
+});
 
-  // Fill and submit Pickup Scheduling Form
+test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form, and BWG modal", async () => {
+  renderApp("/pickup-your-waste?stream=dry");
+
+  expect(
+    await screen.findByRole("heading", {
+      name: /PickUp Your Waste With QR-Tracked Precision/i,
+    })
+  ).toBeInTheDocument();
+
+  expect(screen.getByRole("button", { name: /Blue Dry/i })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("dry");
+
+  fireEvent.click(screen.getByRole("button", { name: /Red Sanitary/i }));
+  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("sanitary");
+  expect(
+    screen.getByRole("heading", { name: /Sanitary Waste: Should Be \/ Avoid Guide/i })
+  ).toBeInTheDocument();
+
   fireEvent.change(screen.getByLabelText(/^Name$/i), {
     target: { value: "Asha Patil" },
   });
@@ -244,36 +243,57 @@ test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form,
     target: { value: "9876543210" },
   });
   fireEvent.change(screen.getByLabelText(/^Pin Code$/i), {
-    target: { value: "411004" },
+    target: { value: "395007" },
   });
   fireEvent.change(screen.getByLabelText(/^Address$/i), {
-    target: { value: "Flat 402, Sahyadri CHS, Pune" },
+    target: { value: "Flat 402, Surat" },
   });
-  fireEvent.click(screen.getByRole("button", { name: /Confirm General PickUp/i }));
+  fireEvent.click(screen.getByRole("button", { name: /Confirm Sanitary PickUp/i }));
 
   expect(screen.getByText(/PickUp Request Logged/i)).toBeInTheDocument();
+  expect(window.open).toHaveBeenCalledWith(
+    expect.stringContaining("https://wa.me/916355540109?text="),
+    "_blank",
+    "noopener,noreferrer",
+  );
+  const pickupUrl = new URL(window.open.mock.calls[0][0]);
+  expect(pickupUrl.searchParams.get("text")).toContain(
+    "Address: Flat 402, Surat",
+  );
 });
 
-test("navigates across all primary routes, footer streams, and redirects legacy/unknown routes", async () => {
+test("footer displays Surat contact information, a map, social links, and navigation", async () => {
   renderApp("/");
+  const footer = screen.getByRole("contentinfo");
+  const footerScope = within(footer);
+
+  expect(footerScope.getByText("info@precure.in")).toBeInTheDocument();
+  expect(footerScope.getByText("6355540109")).toBeInTheDocument();
+  expect(
+    footerScope.getByRole("heading", { name: "Surat, Gujarat" }),
+  ).toBeInTheDocument();
+  expect(
+    footerScope.getByTitle("Map showing Surat, Gujarat, India"),
+  ).toHaveAttribute("loading", "lazy");
+  expect(
+    footerScope.getByRole("link", { name: /LinkedIn/i })
+  ).toHaveAttribute("rel", "noopener noreferrer");
 
   fireEvent.click(screen.getAllByRole("link", { name: /^Where Waste Goes$/i })[0]);
   expect(
     await screen.findByRole("heading", { name: /Where Your Waste Goes/i })
   ).toBeInTheDocument();
 
-  fireEvent.click(screen.getAllByRole("link", { name: /^About pREcure$/i })[0]);
+  fireEvent.click(screen.getAllByRole("link", { name: /^Who We Are$/i })[0]);
   expect(
-    await screen.findByRole("heading", { name: /About pREcure/i })
+    await screen.findByRole("heading", {
+      name: /Pioneering Sustainable Waste Management in Surat/i,
+    })
   ).toBeInTheDocument();
 
-  fireEvent.click(screen.getAllByRole("link", { name: /^Contact$/i })[0]);
-  expect(
-    await screen.findByRole("heading", { name: /Partner With pREcure/i })
-  ).toBeInTheDocument();
-
-  // Footer stream link navigates to /pickup-your-waste?stream=wet
-  fireEvent.click(screen.getByRole("link", { name: /Green Bin — Wet & Organic Waste/i }));
+  fireEvent.click(
+    footerScope.getByRole("link", { name: /Green Bin — Wet & Organic Waste/i })
+  );
   expect(
     await screen.findByRole("heading", {
       name: /PickUp Your Waste With QR-Tracked Precision/i,
@@ -283,7 +303,13 @@ test("navigates across all primary routes, footer streams, and redirects legacy/
   expect(window.location.search).toBe("?stream=wet");
 });
 
-test("redirects legacy /waste-guide to /pickup-your-waste", async () => {
+test("redirects legacy and unknown routes cleanly", async () => {
+  renderApp("/not-a-route");
+  expect(
+    await screen.findByRole("heading", { name: /Know Where Your Waste Goes/i })
+  ).toBeInTheDocument();
+  expect(window.location.pathname).toBe("/");
+
   renderApp("/waste-guide");
   expect(
     await screen.findByRole("heading", {
@@ -293,10 +319,51 @@ test("redirects legacy /waste-guide to /pickup-your-waste", async () => {
   expect(window.location.pathname).toBe("/pickup-your-waste");
 });
 
-test("redirects unknown client routes to home", async () => {
-  renderApp("/missing-route");
+test("Who We Are enquiry validates contact details and submits the full enquiry through WhatsApp", async () => {
+  renderApp("/about");
   expect(
-    await screen.findByRole("heading", { name: /Know Where Your Waste Goes/i })
+    await screen.findByRole("heading", {
+      name: /Pioneering Sustainable Waste Management in Surat/i,
+    }),
   ).toBeInTheDocument();
-  expect(window.location.pathname).toBe("/");
+  expect(document.title).toContain("Who We Are");
+  expect(document.title).toContain("Surat");
+  const firstFaqButton = screen.getByRole("button", {
+    name: /How does QR-tracked pickup work/i,
+  });
+  expect(firstFaqButton).toHaveAttribute("data-bs-toggle", "collapse");
+  expect(firstFaqButton).toHaveAttribute("aria-expanded", "true");
+  const campaignVideo = document.querySelector(".campaign-card__video");
+  expect(campaignVideo).toHaveAttribute("controls");
+  expect(campaignVideo).toHaveAttribute("preload", "metadata");
+  expect(campaignVideo).toHaveAttribute("poster", "/media/recovery-preview.webp");
+  expect(campaignVideo.querySelector("source")).toHaveAttribute("type", "video/mp4");
+  expect(campaignVideo.querySelector("track")).toHaveAttribute("kind", "captions");
+
+  fireEvent.change(screen.getByLabelText(/Full Name/i), {
+    target: { value: "Asha Patil" },
+  });
+  fireEvent.change(screen.getByLabelText(/Phone or Email/i), {
+    target: { value: "not-an-email" },
+  });
+  fireEvent.change(screen.getByLabelText(/Message/i), {
+    target: { value: "Please arrange a school workshop." },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /Send Enquiry/i }));
+  expect(screen.getByRole("alert")).toHaveTextContent(/Enter a valid Indian mobile number or email/i);
+  expect(window.open).not.toHaveBeenCalled();
+
+  fireEvent.change(screen.getByLabelText(/Phone or Email/i), {
+    target: { value: "asha@example.in" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /Send Enquiry/i }));
+  expect(window.open).toHaveBeenCalledWith(
+    expect.stringContaining("https://wa.me/916355540109?text="),
+    "_blank",
+    "noopener,noreferrer",
+  );
+  const enquiryUrl = new URL(window.open.mock.calls[0][0]);
+  const enquiryMessage = enquiryUrl.searchParams.get("text");
+  expect(enquiryMessage).toContain("Full Name: Asha Patil");
+  expect(enquiryMessage).toContain("Message: Please arrange a school workshop.");
 });

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+  <rect width="1200" height="850" fill="#f1f5f9"/><rect x="55" y="42" width="1090" height="766" fill="#fff" stroke="#94a3b8" stroke-width="5"/>
+  <rect x="90" y="78" width="1020" height="104" fill="#f0f9ff"/><text x="600" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#0369a1">SAMPLE DOCUMENT — NOT AN OFFICIAL GOVERNMENT RECORD</text>
+  <text x="600" y="155" text-anchor="middle" font-family="Georgia,serif" font-size="33" font-weight="700" fill="#1f2937">SOLID WASTE MANAGEMENT COMPLIANCE</text>
+  <text x="600" y="255" text-anchor="middle" font-family="Georgia,serif" font-size="48" fill="#1f2937">Certificate of Compliance</text>
+  <text x="600" y="315" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#475569">This sample layout is provided for website design preview only.</text>
+  <path d="M190 390h820M190 455h820M190 520h820M190 585h820" stroke="#cbd5e1" stroke-width="3"/>
+  <circle cx="960" cy="680" r="54" fill="#f0f9ff" stroke="#0284c7" stroke-width="6"/><text x="960" y="688" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#0369a1">SAMPLE</text>
+  <text x="600" y="755" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#64748b">Replace with verified, current compliance document</text>
+</svg>

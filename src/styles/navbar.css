@@ -35,14 +35,14 @@
 }
 
 .precure-brand__title {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--precure-navy);
 }
 
 .precure-brand__sub {
-  font-size: 0.68rem;
+  font-size: var(--fs-caption);
   font-weight: 600;
   color: var(--precure-text-muted);
   letter-spacing: 0.01em;
@@ -50,7 +50,7 @@
 
 .precure-nav-link {
   position: relative;
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--precure-text-muted);
   padding: 0.45rem 0.85rem !important;
@@ -67,7 +67,7 @@
 
 .precure-nav-link.active {
   color: var(--precure-green) !important;
-  background-color: rgba(22, 163, 74, 0.09);
+  background-color: var(--color-wet-soft);
 }
 
 .precure-nav-cta {
@@ -75,7 +75,7 @@
   color: #ffffff !important;
   border: 1px solid var(--precure-navy);
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: var(--fs-button);
   font-weight: 600;
   padding: 0.48rem 1.15rem;
   transition:

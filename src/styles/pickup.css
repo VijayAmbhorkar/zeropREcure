@@ -2,7 +2,7 @@
 
 .pickup-hero {
   position: relative;
-  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  padding: 25px;
   background:
     radial-gradient(circle at 12% 18%, rgba(22, 163, 74, 0.08) 0%, transparent 45%),
     radial-gradient(circle at 88% 22%, rgba(2, 132, 199, 0.08) 0%, transparent 45%),
@@ -11,7 +11,7 @@
 }
 
 .pickup-hero__title {
-  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-size: var(--fs-h1);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.14;
@@ -26,6 +26,7 @@
   box-shadow: var(--precure-shadow-lg);
   background-color: #e2e8f0;
   aspect-ratio: 16 / 9;
+  max-height: 440px;
 }
 
 .pickup-hero__img {
@@ -46,7 +47,7 @@
   border-radius: 999px;
   background: rgba(31, 41, 55, 0.9);
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   backdrop-filter: blur(8px);
 }
@@ -55,7 +56,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--precure-text);
   background-color: #ffffff;
@@ -123,24 +124,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.68rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  background-color: var(--stream-soft, rgba(22, 163, 74, 0.1));
+  background-color: var(--stream-soft, var(--color-wet-soft));
   color: var(--stream-accent, var(--precure-green));
   margin-bottom: 0.35rem;
 }
 
 .pickup-bin-option__title {
-  font-size: 0.9rem;
+  font-size: var(--fs-card-title);
   font-weight: 700;
   color: var(--precure-charcoal);
   margin-bottom: 0.25rem;
 }
 
 .pickup-bin-option__preview {
-  font-size: 0.72rem;
+  font-size: var(--fs-caption);
   line-height: 1.35;
   color: var(--precure-text-muted);
   margin-bottom: 0;
@@ -161,7 +162,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  font-size: 0.86rem;
+  font-size: var(--fs-small);
   color: var(--precure-text);
 }
 
