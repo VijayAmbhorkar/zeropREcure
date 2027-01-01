@@ -24,11 +24,11 @@ export const BRAND_COLORS = {
 export const BRAND_INFO = {
   legalName: "Zero Waste India Management (MH) Pvt Ltd",
   name: "Zero Waste India Management (MH) Pvt Ltd",
-  shortName: "pREcure",
+  // shortName: "pREcure",
   displayName: "Zero Waste India Management (MH) Pvt Ltd (pREcure)",
-  tagline: "Transparent Waste Tech",
-  region: "Maharashtra, India",
-  ctaLabel: "Track Waste",
+  // tagline: "Transparent Waste Tech",
+  // region: "Maharashtra, India",
+  // ctaLabel: "Track Waste",
   ctaPath: ROUTES.WHERE_WASTE_GOES,
   siteUrl:
     (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) ||

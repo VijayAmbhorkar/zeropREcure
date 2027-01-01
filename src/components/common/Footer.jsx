@@ -24,19 +24,17 @@ export default function Footer() {
               <img
                 src={companyLogo}
                 alt={`${BRAND_INFO.shortName} logo`}
-                width="36"
-                height="36"
                 loading="lazy"
                 decoding="async"
                 className="bg-white rounded-circle p-1"
-                style={{ objectFit: "contain", aspectRatio: "1 / 1" }}
+                style={{ objectFit: "contain", aspectRatio: "1 / 1", maxWidth: "70px" }}
               />
-              <span className="fw-bold fs-5">
+              {/* <span className="fw-bold fs-5">
                 {BRAND_INFO.shortName}{" "}
                 <span className="fw-normal opacity-75 small">
                   | {BRAND_INFO.legalName}
                 </span>
-              </span>
+              </span> */}
             </Link>
             <p className="small text-light opacity-75 mb-0">
               Empowering households, housing societies, and Bulk Waste Generators across{" "}
@@ -93,9 +91,9 @@ export default function Footer() {
 
         <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 small text-light opacity-75">
           <span>
-            &copy; {year} {BRAND_INFO.legalName} ({BRAND_INFO.shortName}). All rights reserved.
+            &copy; {year} {BRAND_INFO.legalName} . All rights reserved.
           </span>
-          <span>{BRAND_INFO.tagline} &middot; {BRAND_INFO.region}</span>
+          {/* <span>{BRAND_INFO.tagline} &middot; {BRAND_INFO.region}</span> */}
         </div>
       </div>
     </footer>
