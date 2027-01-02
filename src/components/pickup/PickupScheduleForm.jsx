@@ -1,14 +1,17 @@
 import { useState } from "react";
 import Icon from "../common/Icon";
-import { PICKUP_SLOT_OPTIONS } from "../../data/siteConfig";
+import { BWG_MAIN_CATEGORIES } from "../../data/siteConfig";
 import { openWhatsApp } from "../../utils/whatsapp";
+
+const DEFAULT_MAIN_CAT = BWG_MAIN_CATEGORIES[0];
 
 const INITIAL_FORM = {
   name: "",
   phone: "",
   address: "",
   pincode: "",
-  slot: PICKUP_SLOT_OPTIONS[0].value,
+  mainCategory: DEFAULT_MAIN_CAT.id,
+  subCategory: DEFAULT_MAIN_CAT.subCategories[0],
 };
 
 function normalizePhone(raw) {
@@ -32,12 +35,28 @@ export default function PickupScheduleForm({
   const [errors, setErrors] = useState({});
   const [bookingRef, setBookingRef] = useState(null);
 
+  const activeMainCategory =
+    BWG_MAIN_CATEGORIES.find((cat) => cat.id === formValues.mainCategory) ||
+    BWG_MAIN_CATEGORIES[0];
+
   const handleFieldChange = (field) => (event) => {
     const value = event.target.value;
     setFormValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: "" }));
     }
+  };
+
+  const handleMainCategoryChange = (event) => {
+    const nextMainId = event.target.value;
+    const matchedMain =
+      BWG_MAIN_CATEGORIES.find((cat) => cat.id === nextMainId) ||
+      BWG_MAIN_CATEGORIES[0];
+    setFormValues((prev) => ({
+      ...prev,
+      mainCategory: matchedMain.id,
+      subCategory: matchedMain.subCategories[0],
+    }));
   };
 
   const validate = () => {
@@ -68,9 +87,6 @@ export default function PickupScheduleForm({
 
     const quantityObj =
       quantityOptions.find((opt) => opt.value === quantity) || quantityOptions[0];
-    const slotObj =
-      PICKUP_SLOT_OPTIONS.find((opt) => opt.value === formValues.slot) ||
-      PICKUP_SLOT_OPTIONS[0];
 
     const generatedRef = `PRC-${selectedStream.shortLabel.toUpperCase().slice(0, 3)}-${Math.floor(
       100000 + Math.random() * 900000
@@ -85,8 +101,10 @@ export default function PickupScheduleForm({
       streamName: selectedStream.name,
       streamBadge: selectedStream.badge,
       quantityLabel: quantityObj.label,
-      slotLabel: slotObj.label,
+      mainCategoryLabel: activeMainCategory.label,
+      subCategoryLabel: formValues.subCategory,
     });
+
     openWhatsApp(
       {
         Name: formValues.name.trim(),
@@ -95,7 +113,8 @@ export default function PickupScheduleForm({
         "Pin Code": formValues.pincode.trim(),
         "Waste Stream": selectedStream.name,
         Quantity: quantityObj.label,
-        "Pickup Slot": slotObj.label,
+        "BWG Category": activeMainCategory.label,
+        "Entity Type": formValues.subCategory,
         "Request Reference": generatedRef,
       },
       "Pickup Request",
@@ -140,7 +159,7 @@ export default function PickupScheduleForm({
           </div>
           <p className="small text-muted mb-3">
             Keep your <strong>{bookingRef.streamName}</strong> bin ready for QR scanning
-            during your selected window.
+            at your premises.
           </p>
           <dl className="row small mb-3 g-2">
             <dt className="col-5 text-muted">Coordinator</dt>
@@ -151,8 +170,10 @@ export default function PickupScheduleForm({
             <dd className="col-7 mb-0 fw-semibold">{bookingRef.streamBadge}</dd>
             <dt className="col-5 text-muted">Quantity</dt>
             <dd className="col-7 mb-0 fw-semibold">{bookingRef.quantityLabel}</dd>
-            <dt className="col-5 text-muted">Slot</dt>
-            <dd className="col-7 mb-0 fw-semibold">{bookingRef.slotLabel}</dd>
+            <dt className="col-5 text-muted">BWG Category</dt>
+            <dd className="col-7 mb-0 fw-semibold">
+              {bookingRef.mainCategoryLabel} &mdash; {bookingRef.subCategoryLabel}
+            </dd>
             <dt className="col-5 text-muted">Location</dt>
             <dd className="col-7 mb-0">
               {bookingRef.address}, {bookingRef.pincode}
@@ -213,7 +234,7 @@ export default function PickupScheduleForm({
                 inputMode="numeric"
                 maxLength={6}
                 className={`form-control ${errors.pincode ? "is-invalid" : ""}`}
-                placeholder="e.g. 395001"
+                placeholder="e.g. 395007"
                 value={formValues.pincode}
                 onChange={handleFieldChange("pincode")}
                 required
@@ -229,7 +250,7 @@ export default function PickupScheduleForm({
                 id="pickupAddress"
                 rows={2}
                 className={`form-control ${errors.address ? "is-invalid" : ""}`}
-                placeholder="Flat / Society Name, Road, Landmark, City"
+                placeholder="Flat / Society Name, Road, Landmark, Surat"
                 value={formValues.address}
                 onChange={handleFieldChange("address")}
                 required
@@ -273,19 +294,37 @@ export default function PickupScheduleForm({
               </select>
             </div>
 
-            <div className="col-12">
-              <label htmlFor="pickupSlot" className="form-label small fw-semibold mb-1">
-                Slot
+            <div className="col-12 col-sm-6">
+              <label htmlFor="pickupBwgCategory" className="form-label small fw-semibold mb-1">
+                Bulk Waste Generator Category
               </label>
               <select
-                id="pickupSlot"
+                id="pickupBwgCategory"
                 className="form-select"
-                value={formValues.slot}
-                onChange={handleFieldChange("slot")}
+                value={formValues.mainCategory}
+                onChange={handleMainCategoryChange}
               >
-                {PICKUP_SLOT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                {BWG_MAIN_CATEGORIES.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="col-12 col-sm-6">
+              <label htmlFor="pickupEntityType" className="form-label small fw-semibold mb-1">
+                Sub-Category / Entity Type
+              </label>
+              <select
+                id="pickupEntityType"
+                className="form-select"
+                value={formValues.subCategory}
+                onChange={handleFieldChange("subCategory")}
+              >
+                {activeMainCategory.subCategories.map((sub) => (
+                  <option key={sub} value={sub}>
+                    {sub}
                   </option>
                 ))}
               </select>

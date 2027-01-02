@@ -2,10 +2,18 @@
 
 .pickup-hero {
   position: relative;
-  padding: 25px;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
   background:
-    radial-gradient(circle at 12% 18%, rgba(22, 163, 74, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 88% 22%, rgba(2, 132, 199, 0.08) 0%, transparent 45%),
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(22, 163, 74, 0.08) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(2, 132, 199, 0.08) 0%,
+      transparent 45%
+    ),
     linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid var(--precure-border);
 }
@@ -67,7 +75,6 @@
 
 /* Scheduler & 4-Column Bin Selector */
 .pickup-scheduler-section {
-  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
   background-color: var(--precure-bg);
 }
 
@@ -188,7 +195,9 @@
   border-radius: 999px;
   font-weight: 700;
   min-height: 46px;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 
 .pickup-submit-btn:hover,
@@ -200,20 +209,95 @@
   transform: translateY(-1px);
 }
 
-/* 3-Step QR Strip */
-.pickup-qr-strip {
-  padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+/* Stakeholders 2-Panel Section */
+.stakeholders-section {
+  padding: clamp(2rem, 4vw, 3rem) 0;
   background-color: #ffffff;
   border-top: 1px solid var(--precure-border);
   border-bottom: 1px solid var(--precure-border);
 }
 
-.pickup-step-card {
+.stakeholders-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--fs-small);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+.stakeholders-panel {
   background-color: var(--precure-bg);
+  border: 1px solid var(--precure-border);
+  border-top: 3px solid var(--panel-accent, var(--color-wet));
+  border-radius: var(--radius-card);
+  padding: 1.15rem 1.25rem;
+  height: 100%;
+  box-shadow: var(--precure-shadow-sm);
+}
+
+.stakeholders-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.stakeholders-metric {
+  position: relative;
+  text-align: center;
+  padding: 0.45rem 0.35rem;
+}
+
+.stakeholders-metric:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  right: -0.375rem;
+  width: 1px;
+  background-color: var(--precure-border);
+}
+
+.stakeholders-metric__label {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--precure-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.stakeholders-metric__value {
+  display: block;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 800;
+  color: var(--color-charcoal);
+  line-height: 1.15;
+}
+
+.stakeholders-metric__sub {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--panel-accent, var(--color-wet));
+  margin-top: 0.15rem;
+}
+
+/* 3-Step QR Strip */
+.pickup-qr-strip {
+  background-color: var(--precure-bg);
+  border-bottom: 1px solid var(--precure-border);
+}
+
+.pickup-step-card {
+  background-color: #ffffff;
   border: 1px solid var(--precure-border);
   border-radius: var(--precure-radius-md);
   padding: 1.25rem;
   height: 100%;
+  box-shadow: var(--precure-shadow-sm);
 }
 
 .pickup-step-card__icon {
@@ -223,42 +307,184 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(22, 163, 74, 0.1);
+  background-color: var(--color-wet-soft);
   color: var(--precure-green);
   font-size: 1.25rem;
   flex-shrink: 0;
 }
 
-/* Dispatch Proof */
-.pickup-proof-section {
-  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
+/* 9 Active Facilities Grid */
+.facilities-section {
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--precure-border);
+}
+
+.facility-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 1rem 1.05rem;
+  background-color: var(--precure-bg);
+  border: 1px solid var(--precure-border);
+  border-top: 3px solid var(--facility-accent, var(--color-wet));
+  border-radius: var(--radius-card);
+  box-shadow: var(--precure-shadow-sm);
+  transition:
+    transform 0.2s var(--precure-ease),
+    box-shadow 0.2s var(--precure-ease),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.facility-card:hover,
+.facility-card:focus-visible {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--precure-shadow-md);
+  border-color: var(--facility-accent, var(--color-wet));
+  outline: none;
+}
+
+.facility-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--facility-soft, var(--color-wet-soft));
+  color: var(--facility-accent, var(--color-wet));
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.facility-card__title {
+  font-size: var(--fs-card-title);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-bottom: 0.2rem;
+}
+
+.facility-card__desc {
+  font-size: var(--fs-caption);
+  color: var(--precure-text-muted);
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.facility-modal-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.45rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--precure-border);
+  background-color: var(--precure-bg);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.18s ease;
+}
+
+.facility-modal-choice:hover,
+.facility-modal-choice:focus-visible,
+.facility-modal-choice.is-selected {
+  background-color: #ffffff;
+  border-color: var(--facility-accent, var(--color-wet));
+  box-shadow: 0 0 0 3px var(--facility-soft, var(--color-wet-soft));
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Event Intimation Strip */
+.event-strip-section {
   background-color: var(--precure-bg);
 }
 
-.pickup-proof-media {
-  border-radius: var(--precure-radius-lg);
-  overflow: hidden;
+.event-strip-card {
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
   border: 1px solid var(--precure-border);
-  box-shadow: var(--precure-shadow-md);
-  aspect-ratio: 16 / 9;
-  background-color: #e2e8f0;
+  border-left: 4px solid var(--color-wet);
+  border-radius: var(--radius-card);
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  box-shadow: var(--precure-shadow-sm);
 }
 
-.pickup-proof-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Testimonials */
+/* Testimonials Autoplay Carousel */
 .pickup-testimonials-section {
   padding: clamp(2.5rem, 4.5vw, 4rem) 0;
   background-color: #ffffff;
   border-top: 1px solid var(--precure-border);
 }
 
-/* Accessible Modal */
+.testimonials-swiper-wrap {
+  position: relative;
+}
+
+.testimonials-swiper {
+  padding: 0.25rem 0.15rem 2.75rem;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background-color: var(--color-wet);
+}
+
+.testimonials-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--precure-border);
+  background-color: #ffffff;
+  color: var(--color-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--precure-shadow-sm);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.testimonials-nav-btn:hover,
+.testimonials-nav-btn:focus-visible {
+  background-color: var(--color-wet);
+  border-color: var(--color-wet);
+  color: #ffffff;
+  outline: none;
+}
+
+.testimonial-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border: 2px solid var(--precure-border);
+}
+
+.testimonial-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--color-wet);
+}
+
+.testimonial-star {
+  color: #16a34a;
+  font-size: 0.9rem;
+}
+
+/* Accessible Modals */
 .pickup-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -273,7 +499,7 @@
 }
 
 .pickup-modal-dialog {
-  width: min(100%, 620px);
+  width: min(100%, 660px);
   background-color: #ffffff;
   border-radius: var(--precure-radius-lg);
   border: 1px solid var(--precure-border);
@@ -283,9 +509,56 @@
   overflow-y: auto;
 }
 
+.pickup-modal-dialog--wide {
+  width: min(100%, 820px);
+}
+
+/* Pickup Hero - Responsive Layout */
+
+@media (max-width: 991px) {
+  .pickup-hero .row {
+    row-gap: 1rem !important;
+  }
+
+  .pickup-hero__media {
+    order: 2;
+  }
+
+  .pickup-hero__content {
+    order: 3;
+  }
+
+  .pickup-hero__media-card {
+    width: 100%;
+    max-height: 440px;
+  }
+  .pickup-hero__media-badge {
+    left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .stakeholders-panel__grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .stakeholders-metric:not(:last-child)::after {
+    top: auto;
+    bottom: -0.25rem;
+    left: 20%;
+    right: 20%;
+    width: auto;
+    height: 1px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pickup-bin-option,
-  .pickup-submit-btn {
+  .pickup-submit-btn,
+  .facility-card,
+  .facility-modal-choice,
+  .testimonials-nav-btn {
     transition: none;
   }
 }

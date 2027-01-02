@@ -1,3 +1,69 @@
+/* Dedicated 3-Font-Family System backed by local Mier B02 woff2 assets */
+
+@font-face {
+  font-family: "MierB02Heading";
+  src: url("../assets/fontfamily/Mier_B02-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Heading";
+  src: url("../assets/fontfamily/Mier_B02-Demi.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Body";
+  src: url("../assets/fontfamily/Mier_B02-Book.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Body";
+  src: url("../assets/fontfamily/Mier_B02-Demi.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Body";
+  src: url("../assets/fontfamily/Mier_B02-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Form";
+  src: url("../assets/fontfamily/Mier_B02-Book.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Form";
+  src: url("../assets/fontfamily/Mier_B02-Demi.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MierB02Form";
+  src: url("../assets/fontfamily/Mier_B02-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Mier B02";
   src: url("../assets/fontfamily/Mier_B02-Book.woff2") format("woff2");

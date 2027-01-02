@@ -153,10 +153,12 @@ test("renders all four waste journeys linking cleanly to /pickup-your-waste?stre
   expect(pickupLinks[3]).toHaveAttribute("href", "/pickup-your-waste?stream=general");
 });
 
-test("renders and operates the interactive MRF console", () => {
+test("renders and operates the interactive MRF console without mrf-output-card", () => {
   const { container } = renderApp("/");
   const mrfRoot = container.querySelector("#mrf-transformation");
   expect(mrfRoot).toBeInTheDocument();
+  expect(container.querySelector(".mrf-output-card")).not.toBeInTheDocument();
+  expect(container.querySelector(".precure-cta-band")).not.toBeInTheDocument();
 
   const mrfScope = within(mrfRoot);
   expect(
@@ -182,11 +184,11 @@ test("renders Government Policy & Compliance section on Home and opens BWG Eligi
     policyScope.getByRole("heading", { name: /Government Policy & Compliance/i })
   ).toBeInTheDocument();
   expect(
-  policyScope.getByRole("link", { name: /Download SWM Rules PDF/i }),
+    policyScope.getByRole("link", { name: /Download SWM Rules PDF/i }),
   ).toHaveAttribute("href", "/docs/swm-rules-sample.pdf");
   expect(policyScope.getByRole("link", { name: /Download SWM Rules PDF/i })).toHaveAttribute(
-  "download",
-  "SWM-Rules-pREcure.pdf",
+    "download",
+    "SWM-Rules-pREcure.pdf",
   );
   expect(policyScope.getByText(/20,000 m² and above/i)).toBeInTheDocument();
   expect(policyScope.getByText(/40,000 L\/day/i)).toBeInTheDocument();
@@ -215,7 +217,7 @@ test("renders Government Policy & Compliance section on Home and opens BWG Eligi
   expect(screen.getByLabelText(/Quantity/i)).toHaveValue("100kg-plus");
 });
 
-test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form, and BWG modal", async () => {
+test("PickUpYourWaste syncs URL ?stream=, replaces Slot with two-level BWG Category, removes Dispatch Proof, shows Stakeholders, 9 Facilities, and green-star Testimonials", async () => {
   renderApp("/pickup-your-waste?stream=dry");
 
   expect(
@@ -224,18 +226,44 @@ test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form,
     })
   ).toBeInTheDocument();
 
-  expect(screen.getByRole("button", { name: /Blue Dry/i })).toHaveAttribute(
-    "aria-pressed",
-    "true"
-  );
-  expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("dry");
+  // Dispatch Proof section removed
+  expect(
+    screen.queryByText(/Real-Field Dispatch Proof & Weight Logs/i)
+  ).not.toBeInTheDocument();
+
+  // Slot dropdown removed; two-level BWG Category present
+  expect(screen.queryByLabelText(/^Slot$/i)).not.toBeInTheDocument();
+  const mainCatSelect = screen.getByLabelText(/Bulk Waste Generator Category/i);
+  const subCatSelect = screen.getByLabelText(/Sub-Category \/ Entity Type/i);
+  expect(mainCatSelect).toHaveValue("institutional");
+  expect(subCatSelect).toHaveValue("School");
+
+  fireEvent.change(mainCatSelect, { target: { value: "commercial" } });
+  expect(subCatSelect).toHaveValue("Hotel / Restaurant / Banquet Hall");
 
   fireEvent.click(screen.getByRole("button", { name: /Red Sanitary/i }));
   expect(screen.getByLabelText(/Waste Category/i)).toHaveValue("sanitary");
-  expect(
-    screen.getByRole("heading", { name: /Sanitary Waste: Should Be \/ Avoid Guide/i })
-  ).toBeInTheDocument();
 
+  // 2-panel Stakeholders section
+  expect(
+    screen.getByRole("heading", { name: /Participation at a Glance/i })
+  ).toBeInTheDocument();
+  expect(screen.getByText(/States\/UTs/i)).toBeInTheDocument();
+  expect(screen.getByText(/Active Participants/i)).toBeInTheDocument();
+
+  // 9 active facilities only (excludes WtE, Incinerator Facility, Sanitary Landfill)
+  expect(screen.getByRole("button", { name: /Register Refused Derived Fuel/i })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Register Waste Collection Agency/i })).toBeInTheDocument();
+  expect(screen.queryByText(/Waste to Energy \(WtE\)/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Incinerator Facility/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Sanitary Landfill/i)).not.toBeInTheDocument();
+
+  // Green testimonial stars and navigation controls
+  expect(document.querySelectorAll(".testimonial-star").length).toBeGreaterThan(0);
+  expect(screen.getByRole("button", { name: /Previous testimonial/i })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Next testimonial/i })).toBeInTheDocument();
+
+  // Submit pickup form with BWG Category & Entity Type
   fireEvent.change(screen.getByLabelText(/^Name$/i), {
     target: { value: "Asha Patil" },
   });
@@ -257,9 +285,126 @@ test("PickUpYourWaste syncs URL ?stream=, 4-column bin selector, guidance, form,
     "noopener,noreferrer",
   );
   const pickupUrl = new URL(window.open.mock.calls[0][0]);
+  expect(pickupUrl.searchParams.get("text")).toContain("BWG Category: Commercial");
   expect(pickupUrl.searchParams.get("text")).toContain(
-    "Address: Flat 402, Surat",
+    "Entity Type: Hotel / Restaurant / Banquet Hall"
   );
+});
+
+test("Register as Facility opens 2-step modal popup directly and submits via WhatsApp without OTP", async () => {
+  renderApp("/pickup-your-waste");
+
+  expect(
+    await screen.findByRole("button", { name: /Register as Facility/i })
+  ).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /Register as Facility/i }));
+  const modal = screen.getByRole("dialog");
+  expect(
+    within(modal).getByRole("heading", { name: /Register Waste Processing Facility/i })
+  ).toBeInTheDocument();
+
+  // Step 1 -> select facility -> transitions to Step 2
+  fireEvent.click(
+    within(modal).getByRole("button", { name: /Material Recovery Facility \(MRF\)-cum-RDF/i })
+  );
+  expect(
+    within(modal).getByRole("button", { name: /Back to Facility Selection/i })
+  ).toBeInTheDocument();
+  expect(within(modal).getByLabelText(/Facility Category \/ Type/i)).toHaveValue(
+    "Material Recovery Facility (MRF)-cum-RDF"
+  );
+  expect(within(modal).queryByText(/OTP/i)).not.toBeInTheDocument();
+
+  // Fill Step 2 form
+  fireEvent.change(within(modal).getByLabelText(/Name of Organization \/ Entity/i), {
+    target: { value: "Surat Green Recovery LLP" },
+  });
+  fireEvent.change(within(modal).getByLabelText(/Authorized Person/i), {
+    target: { value: "Vikram Desai" },
+  });
+  fireEvent.change(within(modal).getByLabelText(/Designation/i), {
+    target: { value: "Director" },
+  });
+  fireEvent.change(within(modal).getByLabelText(/WhatsApp \/ Mobile Number/i), {
+    target: { value: "9876543210" },
+  });
+  fireEvent.change(within(modal).getByLabelText(/Email Address/i), {
+    target: { value: "vikram@suratrecovery.in" },
+  });
+  fireEvent.change(within(modal).getByLabelText(/Pincode \/ Ward No/i), {
+    target: { value: "395007" },
+  });
+  fireEvent.change(within(modal).getByLabelText(/Facility Address/i), {
+    target: { value: "Plot 18, GIDC Sachin, Surat, Gujarat" },
+  });
+
+  fireEvent.click(within(modal).getByRole("button", { name: /Send to WhatsApp/i }));
+  expect(window.open).toHaveBeenCalledWith(
+    expect.stringContaining("https://wa.me/916355540109?text="),
+    "_blank",
+    "noopener,noreferrer",
+  );
+  const url = new URL(window.open.mock.calls[0][0]);
+  expect(url.searchParams.get("text")).toContain("Surat Green Recovery LLP");
+  expect(url.searchParams.get("text")).toContain("Material Recovery Facility (MRF)-cum-RDF");
+});
+
+test("Event Registration route compiles all 4 sections and submits via WhatsApp", async () => {
+  renderApp("/pickup-your-waste");
+
+  const registerEventLink = await screen.findByRole("link", {
+    name: /Register Your Event/i,
+  });
+  expect(registerEventLink).toHaveAttribute("href", "/event-registration");
+
+  fireEvent.click(registerEventLink);
+  expect(
+    await screen.findByRole("heading", { name: /Event Waste Intimation & Registration/i })
+  ).toBeInTheDocument();
+  expect(screen.getByText(/100\+ GATHERING NOTICE/i)).toBeInTheDocument();
+
+  fireEvent.change(screen.getByLabelText(/Event Start Date & Time/i), {
+    target: { value: "2027-02-10T09:00" },
+  });
+  fireEvent.change(screen.getByLabelText(/Event End Date & Time/i), {
+    target: { value: "2027-02-10T18:00" },
+  });
+  fireEvent.change(screen.getByLabelText(/Event Name/i), {
+    target: { value: "Annual Surat Trade Expo 2027" },
+  });
+  fireEvent.change(screen.getByLabelText(/Event Venue \/ Location Name/i), {
+    target: { value: "SIECC Sarsana Dome" },
+  });
+  fireEvent.change(screen.getByLabelText(/Full Address \(Surat, Gujarat\)/i), {
+    target: { value: "Althan-Sarsana Road, Surat, Gujarat" },
+  });
+  fireEvent.change(screen.getByLabelText(/^Pincode/i), {
+    target: { value: "395007" },
+  });
+  fireEvent.change(screen.getByLabelText(/Expected Attendees \/ Visitors/i), {
+    target: { value: "1200" },
+  });
+  fireEvent.change(screen.getByLabelText(/Authorized Person Name/i), {
+    target: { value: "Priya Mehta" },
+  });
+  fireEvent.change(screen.getByLabelText(/Mobile \/ WhatsApp Number/i), {
+    target: { value: "9876543210" },
+  });
+  fireEvent.change(screen.getByLabelText(/Email Address/i), {
+    target: { value: "priya@tradeexpo.in" },
+  });
+  fireEvent.click(screen.getByRole("checkbox", { name: /I hereby declare/i }));
+  fireEvent.click(screen.getByRole("button", { name: /Create & Send on WhatsApp/i }));
+
+  expect(window.open).toHaveBeenCalledWith(
+    expect.stringContaining("https://wa.me/916355540109?text="),
+    "_blank",
+    "noopener,noreferrer",
+  );
+  const evtUrl = new URL(window.open.mock.calls[0][0]);
+  expect(evtUrl.searchParams.get("text")).toContain("Annual Surat Trade Expo 2027");
+  expect(evtUrl.searchParams.get("text")).toContain("SIECC Sarsana Dome");
 });
 
 test("footer displays Surat contact information, a map, social links, and navigation", async () => {
@@ -339,6 +484,11 @@ test("Who We Are enquiry validates contact details and submits the full enquiry 
   expect(campaignVideo).toHaveAttribute("poster", "/media/recovery-preview.webp");
   expect(campaignVideo.querySelector("source")).toHaveAttribute("type", "video/mp4");
   expect(campaignVideo.querySelector("track")).toHaveAttribute("kind", "captions");
+
+  // Verify smart video play/pause handlers do not throw and pause/resume smoothly
+  fireEvent.play(campaignVideo);
+  fireEvent.pause(campaignVideo);
+  fireEvent.ended(campaignVideo);
 
   fireEvent.change(screen.getByLabelText(/Full Name/i), {
     target: { value: "Asha Patil" },

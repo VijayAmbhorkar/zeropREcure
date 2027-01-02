@@ -27,4 +27,12 @@ export const CAMPAIGNS = [
     kind: "video",
     video: sampleCampaignVideo,
   },
+  {
+    id: "zero-waste-campus-drive",
+    title: "Surat Campus Zero-Waste Drive",
+    description: "Student volunteers practicing color-coded sorting with pREcure bins.",
+    image: "/media/segregation-campaign.jpg",
+    alt: "Campus waste segregation outreach with color-coded pREcure bins in Surat",
+    kind: "photo",
+  },
 ];

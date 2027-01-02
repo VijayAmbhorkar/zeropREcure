@@ -1,5 +1,5 @@
-import pickupHeroImg from "../../assets/images/pickup/pickup-hero.jpg";
 
+import pickupHeroImg from "../../assets/images/pickup/pickup-hero.jpg";
 import Icon from "../common/Icon";
 
 export default function PickupHero({ onOpenEligibility }) {
@@ -7,20 +7,49 @@ export default function PickupHero({ onOpenEligibility }) {
     <section className="pickup-hero" aria-labelledby="pickup-hero-heading">
       <div className="container">
         <div className="row g-4 align-items-center">
-          <div className="col-12 col-lg-6">
+
+          {/* Eyebrow - Always Top */}
+          <div className="col-12">
             <span className="section-eyebrow mb-3">
               <Icon name="qr-scan" />
               <span>pREcure Doorstep Collection</span>
             </span>
+          </div>
+
+          {/* Hero Image */}
+          <div className="col-12 col-lg-6 pickup-hero__media">
+            <figure className="pickup-hero__media-card mb-0">
+              <img
+                src={pickupHeroImg}
+                alt="Resident holding a green household waste bin with a QR code outside an Indian apartment gate while a uniformed pREcure collector scans it beside an arriving pREcure collection truck and electric two-wheeler"
+                width="1344"
+                height="756"
+                loading="eager"
+                fetchPriority="high"
+                className="pickup-hero__img"
+              />
+
+              <figcaption className="pickup-hero__media-badge">
+                <Icon name="upc-scan" className="text-success" />
+                <span>
+                  Live Doorstep QR Verification &middot; 4-Stream Collection
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Hero Content */}
+          <div className="col-12 col-lg-6 pickup-hero__content">
 
             <h1 id="pickup-hero-heading" className="pickup-hero__title mb-3">
               PickUp Your Waste With QR-Tracked Precision
             </h1>
 
             <p className="text-muted mb-4">
-              Keep your segregated Wet, Dry, Sanitary, and General bins ready at the gate.
-              Our pREcure electric two-wheelers and collection trucks scan your QR tag at
-              handover and issue verifiable dispatch proof to your society or premises.
+              Keep your segregated Wet, Dry, Sanitary, and General bins ready at
+              the gate. Our pREcure electric two-wheelers and collection trucks
+              scan your QR tag at handover and issue verifiable dispatch proof
+              to your society or premises.
             </p>
 
             <div className="d-flex flex-wrap gap-2 mb-4">
@@ -49,33 +78,18 @@ export default function PickupHero({ onOpenEligibility }) {
                 <Icon name="check-circle-fill" className="text-success" />
                 <span>4-Color Bin Sync</span>
               </span>
+
               <span className="pickup-hero__trust-item">
                 <Icon name="truck" className="text-primary" />
                 <span>EV 2W &amp; Tipper Fleet</span>
               </span>
+
               <span className="pickup-hero__trust-item">
                 <Icon name="shield-check" className="text-danger" />
                 <span>BWG Compliant Manifest</span>
               </span>
             </div>
-          </div>
 
-          <div className="col-12 col-lg-6">
-            <figure className="pickup-hero__media-card mb-0">
-              <img
-                src={pickupHeroImg}
-                alt="Resident holding a green household waste bin with a QR code outside an Indian apartment gate while a uniformed pREcure collector scans it beside an arriving pREcure collection truck and electric two-wheeler"
-                width="1344"
-                height="756"
-                loading="eager"
-                fetchPriority="high"
-                className="pickup-hero__img"
-              />
-              <figcaption className="pickup-hero__media-badge">
-                <Icon name="upc-scan" className="text-success" />
-                <span>Live Doorstep QR Verification &middot; 4-Stream Collection</span>
-              </figcaption>
-            </figure>
           </div>
         </div>
       </div>

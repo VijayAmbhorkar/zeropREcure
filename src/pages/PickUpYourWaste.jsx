@@ -2,10 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import BWGEligibilityModal from "../components/common/BWGEligibilityModal";
 import PageMeta from "../components/common/PageMeta";
-import DispatchProofSection from "../components/pickup/DispatchProofSection";
+import EventIntimationStrip from "../components/pickup/EventIntimationStrip";
+import FacilitiesGrid from "../components/pickup/FacilitiesGrid";
+import FacilityRegistrationModal from "../components/pickup/FacilityRegistrationModal";
 import PickupHero from "../components/pickup/PickupHero";
 import PickupScheduleForm from "../components/pickup/PickupScheduleForm";
 import QRCollectionStrip from "../components/pickup/QRCollectionStrip";
+import StakeholdersStats from "../components/pickup/StakeholdersStats";
 import StreamBinSelector from "../components/pickup/StreamBinSelector";
 import TestimonialsSection from "../components/pickup/TestimonialsSection";
 import {
@@ -26,6 +29,10 @@ export default function PickUpYourWaste() {
     isBwgFromUrl ? "100kg-plus" : PICKUP_QUANTITY_OPTIONS[0].value
   );
   const [isEligibilityOpen, setIsEligibilityOpen] = useState(false);
+  const [facilityModalState, setFacilityModalState] = useState({
+    isOpen: false,
+    initialFacility: null,
+  });
 
   useEffect(() => {
     setSelectedStreamId(urlStream);
@@ -59,13 +66,27 @@ export default function PickUpYourWaste() {
     [handleSelectStream]
   );
 
+  const handleOpenFacilityModal = useCallback((facility = null) => {
+    setFacilityModalState({
+      isOpen: true,
+      initialFacility: facility,
+    });
+  }, []);
+
+  const handleCloseFacilityModal = useCallback(() => {
+    setFacilityModalState({
+      isOpen: false,
+      initialFacility: null,
+    });
+  }, []);
+
   const selectedStream = getStreamById(selectedStreamId);
 
   return (
     <>
       <PageMeta
         title="Schedule Waste Pickup in Surat | pREcure"
-        description="Schedule QR-tracked doorstep pickup for wet, dry, sanitary, and general waste in Surat, Gujarat with pREcure."
+        description="Schedule QR-tracked doorstep pickup for wet, dry, sanitary, and general waste, explore active facilities, and register BWG pickups in Surat, Gujarat with pREcure."
         canonicalPath={ROUTES.PICKUP_YOUR_WASTE}
       />
 
@@ -102,9 +123,13 @@ export default function PickUpYourWaste() {
         </div>
       </section>
 
+      <StakeholdersStats />
+
       <QRCollectionStrip />
 
-      <DispatchProofSection />
+      <FacilitiesGrid onOpenFacilityModal={handleOpenFacilityModal} />
+
+      <EventIntimationStrip />
 
       <TestimonialsSection />
 
@@ -114,6 +139,12 @@ export default function PickUpYourWaste() {
         selectedStreamId={selectedStream.id}
         onClose={() => setIsEligibilityOpen(false)}
         onApplyStream={handleApplyFromModal}
+      />
+
+      <FacilityRegistrationModal
+        isOpen={facilityModalState.isOpen}
+        initialFacility={facilityModalState.initialFacility}
+        onClose={handleCloseFacilityModal}
       />
     </>
   );

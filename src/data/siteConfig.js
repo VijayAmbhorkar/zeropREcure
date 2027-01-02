@@ -3,11 +3,19 @@ import dryBinImg from "../assets/images/bins/dry-bin.png";
 import sanitaryBinImg from "../assets/images/bins/sanitary-bin.png";
 import generalBinImg from "../assets/images/bins/general-bin.png";
 
+import avatar1 from "../assets/images/avatars/avatar-1.svg";
+import avatar2 from "../assets/images/avatars/avatar-2.svg";
+import avatar3 from "../assets/images/avatars/avatar-3.svg";
+import avatar4 from "../assets/images/avatars/avatar-4.svg";
+import avatar5 from "../assets/images/avatars/avatar-5.svg";
+import avatar6 from "../assets/images/avatars/avatar-6.svg";
+
 export const ROUTES = {
   HOME: "/",
   PICKUP_YOUR_WASTE: "/pickup-your-waste",
   WHERE_WASTE_GOES: "/where-waste-goes",
   ABOUT: "/about",
+  EVENT_REGISTRATION: "/event-registration",
   LEGACY_WASTE_GUIDE: "/waste-guide",
 };
 
@@ -258,10 +266,40 @@ export const PICKUP_QUANTITY_OPTIONS = [
   { value: "100kg-plus", label: "100+ kg/day (Bulk Waste Generator / BWG)" },
 ];
 
-export const PICKUP_SLOT_OPTIONS = [
-  { value: "morning", label: "Morning (7:00 AM – 10:00 AM)" },
-  { value: "midday", label: "Midday (10:30 AM – 1:30 PM)" },
-  { value: "afternoon", label: "Afternoon (2:00 PM – 5:00 PM)" },
+export const BWG_MAIN_CATEGORIES = [
+  {
+    id: "institutional",
+    label: "Institutional",
+    subCategories: [
+      "School",
+      "College",
+      "Hospital / Clinic",
+      "University / Campus",
+      "Government Office",
+      "NGO / Trust Campus",
+    ],
+  },
+  {
+    id: "commercial",
+    label: "Commercial",
+    subCategories: [
+      "Hotel / Restaurant / Banquet Hall",
+      "Office Complex",
+      "Industrial Unit",
+      "Shopping Mall / Retail",
+      "Warehouse / Logistics",
+    ],
+  },
+  {
+    id: "residential",
+    label: "Residential",
+    subCategories: [
+      "Residential Society / RWA",
+      "Individual Household",
+      "Apartment Complex / Township",
+      "Hostel / PG",
+    ],
+  },
 ];
 
 export const BWG_THRESHOLDS = {
@@ -269,6 +307,71 @@ export const BWG_THRESHOLDS = {
   waterLitersPerDay: 40000,
   dailyWasteKg: 100,
 };
+
+export const STAKEHOLDERS_PANELS = [
+  {
+    id: "panel-infrastructure",
+    accentColor: BRAND_COLORS.green,
+    softBg: "#ecfdf5",
+    items: [
+      {
+        id: "states",
+        label: "States/UTs",
+        value: 1,
+        format: "standard",
+        suffix: "",
+        sublabel: "Gujarat",
+      },
+      {
+        id: "zones",
+        label: "Districts/Zones",
+        value: 9,
+        format: "standard",
+        suffix: " Zones",
+        sublabel: "Surat Region",
+      },
+      {
+        id: "institutions",
+        label: "Total Schools & Institutions",
+        value: 1200,
+        format: "compact",
+        suffix: "+",
+        sublabel: "Onboarded",
+      },
+    ],
+  },
+  {
+    id: "panel-participation",
+    accentColor: BRAND_COLORS.blue,
+    softBg: "#f0f9ff",
+    items: [
+      {
+        id: "participants",
+        label: "Active Participants",
+        value: 1400000,
+        format: "compact",
+        suffix: "+",
+        sublabel: "Citizens",
+      },
+      {
+        id: "events",
+        label: "Events",
+        value: 84000,
+        format: "compact",
+        suffix: "+",
+        sublabel: "PickUp Drives",
+      },
+      {
+        id: "pledges",
+        label: "Pledges",
+        value: 1100000,
+        format: "compact",
+        suffix: "+",
+        sublabel: "Source Sorting",
+      },
+    ],
+  },
+];
 
 export const PICKUP_STEPS = [
   {
@@ -283,7 +386,7 @@ export const PICKUP_STEPS = [
     icon: "upc-scan",
     title: "Doorstep QR Scan",
     description:
-      "Our pREcure truck or EV two-wheeler arrives in your chosen slot and scans each bin QR before loading.",
+      "Our pREcure truck or EV two-wheeler arrives and scans each bin QR before loading.",
   },
   {
     step: "03",
@@ -294,44 +397,106 @@ export const PICKUP_STEPS = [
   },
 ];
 
-export const DISPATCH_PROOFS = [
+export const ACTIVE_FACILITIES = [
   {
-    id: "dp-surat-wet",
-    batchCode: "QR-SU-4092",
-    streamId: "wet",
-    streamLabel: "Green Wet Waste",
-    accentColor: BRAND_COLORS.green,
-    society: "Surat Residential Society",
-    weight: "148 kg",
-    vehicle: "EV-2W + Mini Tipper 01",
-    destination: "Aerobic Composting & Biogas Bay 01",
-    timestamp: "08:14 AM · QR Verified",
-  },
-  {
-    id: "dp-surat-dry",
-    batchCode: "QR-SU-8831",
-    streamId: "dry",
-    streamLabel: "Blue Dry Recyclables",
+    id: "rdf",
+    name: "Refused Derived Fuel (RDF)",
+    icon: "fire",
     accentColor: BRAND_COLORS.blue,
-    society: "Surat Commercial Campus",
-    weight: "92 kg",
-    vehicle: "pREcure Blue MRF Van 02",
-    destination: "Material Recovery Facility Bay 02",
-    timestamp: "11:05 AM · QR Verified",
+    softBg: "#f0f9ff",
+    description: "High-calorific non-recyclable dry fractions processed into industrial RDF.",
   },
   {
-    id: "dp-surat-sanitary",
-    batchCode: "QR-SU-2174",
-    streamId: "sanitary",
-    streamLabel: "Red Sanitary & Charcoal Care",
+    id: "mrf-pwmu",
+    name: "MRF/PWMU/Segregation Sheds",
+    icon: "building",
+    accentColor: BRAND_COLORS.blue,
+    softBg: "#f0f9ff",
+    description: "Decentralized sorting hubs for plastics, paper, cardboard, and metal recovery.",
+  },
+  {
+    id: "mrf-cum-rdf",
+    name: "Material Recovery Facility (MRF)-cum-RDF",
+    icon: "recycle",
+    accentColor: BRAND_COLORS.green,
+    softBg: "#ecfdf5",
+    description: "Combined recyclable grading and RDF fuel recovery under one roof.",
+  },
+  {
+    id: "cbg-biogas",
+    name: "Compressed Biogas (CBG)/Biogas Plant",
+    icon: "fuel",
+    accentColor: BRAND_COLORS.green,
+    softBg: "#ecfdf5",
+    description: "Anaerobic digestion converting wet kitchen organics into clean bio-CNG.",
+  },
+  {
+    id: "compost",
+    name: "Compost Facility",
+    icon: "leaf",
+    accentColor: BRAND_COLORS.green,
+    softBg: "#ecfdf5",
+    description: "Aerobic windrow composting turning organic discards into soil conditioner.",
+  },
+  {
+    id: "iswm",
+    name: "Integrated Solid Waste Management Facility",
+    icon: "layers",
+    accentColor: BRAND_COLORS.blue,
+    softBg: "#f0f9ff",
+    description: "Multi-stream sorting, organic treatment, and compliant material staging.",
+  },
+  {
+    id: "co-processing",
+    name: "Co-Processing Facility",
+    icon: "gear",
+    accentColor: BRAND_COLORS.charcoal,
+    softBg: "#f3f4f6",
+    description: "Thermal energy recovery of residual non-recyclable fractions in cement kilns.",
+  },
+  {
+    id: "cbwtf",
+    name: "Common Biomedical Waste Processing Facility",
+    icon: "hospital",
     accentColor: BRAND_COLORS.red,
-    society: "Surat Healthcare Campus",
-    weight: "34 kg",
-    vehicle: "Isolated Red Route 03",
-    destination: "Authorized Safe Treatment Wing",
-    timestamp: "02:40 PM · QR Verified",
+    softBg: "#fef2f2",
+    description: "Isolated sterilization and authorized treatment for sanitary and bio-care waste.",
+  },
+  {
+    id: "collection-agency",
+    name: "Waste Collection Agency",
+    icon: "truck",
+    accentColor: BRAND_COLORS.charcoal,
+    softBg: "#f3f4f6",
+    description: "QR-tracked doorstep collection fleet covering societies, schools, and BWGs.",
   },
 ];
+
+export const EVENT_REGISTRATION_CONFIG = {
+  noticeTitle: "100+ GATHERING NOTICE",
+  noticeText:
+    "As per SWM Rules & Local Authority Guidelines, any event, gathering, or function with more than 100 persons at any unlicensed venue must intimate the waste management body at least 03 working days in advance. Organisers must ensure source segregation into designated streams and hand over segregated waste to pREcure authorized collectors.",
+  eventCategories: [
+    "Exhibition",
+    "Fair",
+    "Awareness Programme",
+    "Sports Event",
+    "Conference",
+    "Cultural / Religious Festival",
+    "Wedding / Social Gathering",
+    "Others",
+  ],
+  applicantTypes: [
+    "Individual",
+    "Company / Corporate",
+    "Residential Society / RWA",
+    "School / Institution",
+    "Event Management Agency",
+    "Government / NGO",
+  ],
+  undertakingText:
+    "I hereby declare that all information provided is accurate, source segregation will be maintained across all selected streams, and segregated waste will be handed over to authorized pREcure collection teams.",
+};
 
 export const COMMUNITY_TESTIMONIALS = [
   {
@@ -342,6 +507,8 @@ export const COMMUNITY_TESTIMONIALS = [
     role: "Secretary, Vesu Greens Society",
     city: "Surat, Gujarat",
     streamTag: "Wet & Dry BWG Route",
+    avatar: avatar1,
+    rating: 5,
   },
   {
     id: "test-2",
@@ -351,6 +518,8 @@ export const COMMUNITY_TESTIMONIALS = [
     role: "Facility Manager, Meridian Tech Park",
     city: "Surat, Gujarat",
     streamTag: "4-Stream QR Manifest",
+    avatar: avatar2,
+    rating: 5,
   },
   {
     id: "test-3",
@@ -360,5 +529,40 @@ export const COMMUNITY_TESTIMONIALS = [
     role: "Resident Coordinator, Adajan",
     city: "Surat, Gujarat",
     streamTag: "Doorstep EV PickUp",
+    avatar: avatar3,
+    rating: 5,
+  },
+  {
+    id: "test-4",
+    quote:
+      "For our annual college fest in Piplod, registering our event waste streams took minutes and pREcure stationed clearly color-coded bins across the campus.",
+    author: "Karan Patel",
+    role: "Operations Head, Surat Engineering Campus",
+    city: "Surat, Gujarat",
+    streamTag: "Event Waste Compliance",
+    avatar: avatar4,
+    rating: 5,
+  },
+  {
+    id: "test-5",
+    quote:
+      "Zero cross-contamination between wet food scraps and clean cardboard means our commercial complex recovers almost 80% of daily dry waste cleanly.",
+    author: "Neha Shah",
+    role: "Admin Lead, Ring Road Trade Hub",
+    city: "Surat, Gujarat",
+    streamTag: "Blue Dry Recovery",
+    avatar: avatar5,
+    rating: 5,
+  },
+  {
+    id: "test-6",
+    quote:
+      "Our diagnostic center relies on pREcure's red sanitary isolation route for predictable, documented disposal without mixing general waste.",
+    author: "Darshan Mehta",
+    role: "Clinic Administrator, Athwa Lines",
+    city: "Surat, Gujarat",
+    streamTag: "Red Sanitary Handling",
+    avatar: avatar6,
+    rating: 5,
   },
 ];

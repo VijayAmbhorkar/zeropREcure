@@ -20,4 +20,11 @@ export const CERTIFICATES = [
     image: "/certificates/surat-authorization-sample.svg",
     alt: "Sample Surat waste management authorization certificate",
   },
+  {
+    id: "ebwgr-verification",
+    title: "EBWGR & MRF Tracking",
+    detail: "Facility verification record",
+    image: "/certificates/swm-compliance-sample.svg",
+    alt: "Sample facility verification record for Surat operations",
+  },
 ];

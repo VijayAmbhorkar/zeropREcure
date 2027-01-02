@@ -8,6 +8,7 @@ import "swiper/css/pagination";
 import PageMeta from "../components/common/PageMeta";
 import Icon from "../components/common/Icon";
 import RevealOnScroll from "../components/common/RevealOnScroll";
+import { useSmartSwiperAutoplay } from "../hooks/useSmartSwiperAutoplay";
 import aboutHeroPhoto from "../assets/images/pickup/dispatch-proof.jpg";
 import { AWARDS } from "../data/awards";
 import { CAMPAIGNS } from "../data/campaigns";
@@ -91,6 +92,9 @@ export default function About() {
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+
+  const campaignsSwiper = useSmartSwiperAutoplay({ reducedMotion });
+  const certificatesSwiper = useSmartSwiperAutoplay({ reducedMotion });
 
   const handleEnquiry = (event) => {
     event.preventDefault();
@@ -221,76 +225,87 @@ export default function About() {
                 urban neighborhoods.
               </p>
             </div>
-            <Swiper
-              className="about-swiper"
-              modules={[Autoplay, Pagination, Navigation]}
-              slidesPerView={1}
-              spaceBetween={18}
-              loop
-              autoplay={
-                reducedMotion
-                  ? false
-                  : {
-                      delay: 4200,
-                      disableOnInteraction: false,
-                      pauseOnMouseEnter: true,
-                    }
-              }
-              pagination={{ clickable: true }}
-              navigation
-              aria-label="School campaigns and community outreach"
-              breakpoints={{
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-              }}
+            <div
+              ref={campaignsSwiper.containerRef}
+              onMouseEnter={campaignsSwiper.handlePointerEnter}
+              onMouseLeave={campaignsSwiper.handlePointerLeave}
             >
-              {CAMPAIGNS.map((campaign) => (
-                <SwiperSlide key={campaign.id}>
-                  <article className="campaign-card">
-                    {campaign.kind === "video" ? (
-                      <video
-                        className="campaign-card__video"
-                        controls
-                        preload="metadata"
-                        poster={campaign.image}
-                        width="1200"
-                        height="750"
-                        aria-label={campaign.title}
-                      >
-                        <source src={campaign.video} type="video/mp4" />
-                        <track
-                          kind="captions"
-                          src="/media/campaign-video-sample.vtt"
-                          srcLang="en"
-                          label="English captions"
-                          default
-                        />
-                        Your browser does not support HTML video.
-                      </video>
-                    ) : (
-                      <button
-                        type="button"
-                        className="campaign-card__preview"
-                        onClick={() => setPreview(campaign)}
-                        aria-label={`View: ${campaign.title}`}
-                      >
-                        <img
-                          src={campaign.image}
-                          alt={campaign.alt}
+              <Swiper
+                className="about-swiper"
+                modules={[Autoplay, Pagination, Navigation]}
+                slidesPerView={1}
+                spaceBetween={18}
+                loop
+                autoplay={
+                  reducedMotion
+                    ? false
+                    : {
+                        delay: 4200,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                      }
+                }
+                pagination={{ clickable: true }}
+                navigation
+                onSwiper={campaignsSwiper.handleSwiperInit}
+                onSlideChange={campaignsSwiper.handleSlideChange}
+                aria-label="School campaigns and community outreach"
+                breakpoints={{
+                  640: { slidesPerView: 2 },
+                  1024: { slidesPerView: 3 },
+                }}
+              >
+                {CAMPAIGNS.map((campaign) => (
+                  <SwiperSlide key={campaign.id}>
+                    <article className="campaign-card">
+                      {campaign.kind === "video" ? (
+                        <video
+                          className="campaign-card__video"
+                          controls
+                          preload="metadata"
+                          poster={campaign.image}
                           width="1200"
                           height="750"
-                          loading="lazy"
-                        />
-                      </button>
-                    )}
-                    <div className="campaign-card__body">
-                      <h3>{campaign.title}</h3>
-                      <p>{campaign.description}</p>
-                    </div>
-                  </article>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+                          aria-label={campaign.title}
+                          onPlay={campaignsSwiper.handleVideoPlay}
+                          onPause={campaignsSwiper.handleVideoStop}
+                          onEnded={campaignsSwiper.handleVideoStop}
+                        >
+                          <source src={campaign.video} type="video/mp4" />
+                          <track
+                            kind="captions"
+                            src="/media/campaign-video-sample.vtt"
+                            srcLang="en"
+                            label="English captions"
+                            default
+                          />
+                          Your browser does not support HTML video.
+                        </video>
+                      ) : (
+                        <button
+                          type="button"
+                          className="campaign-card__preview"
+                          onClick={() => setPreview(campaign)}
+                          aria-label={`View: ${campaign.title}`}
+                        >
+                          <img
+                            src={campaign.image}
+                            alt={campaign.alt}
+                            width="1200"
+                            height="750"
+                            loading="lazy"
+                          />
+                        </button>
+                      )}
+                      <div className="campaign-card__body">
+                        <h3>{campaign.title}</h3>
+                        <p>{campaign.description}</p>
+                      </div>
+                    </article>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
           </div>
         </RevealOnScroll>
 
@@ -337,56 +352,66 @@ export default function About() {
                 current certificates.
               </p>
             </div>
-            <Swiper
-              className="about-swiper certificate-swiper"
-              modules={[Autoplay, Pagination, Navigation]}
-              slidesPerView={1}
-              spaceBetween={18}
-              loop
-              autoplay={
-                reducedMotion
-                  ? false
-                  : {
-                      delay: 5000,
-                      disableOnInteraction: false,
-                      pauseOnMouseEnter: true,
-                    }
-              }
-              pagination={{ clickable: true }}
-              navigation
-              aria-label="Certifications and statutory compliance certificates"
-              breakpoints={{
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-              }}
+            <div
+              ref={certificatesSwiper.containerRef}
+              onMouseEnter={certificatesSwiper.handlePointerEnter}
+              onMouseLeave={certificatesSwiper.handlePointerLeave}
             >
-              {CERTIFICATES.map((certificate) => (
-                <SwiperSlide key={certificate.id}>
-                  <button
-                    type="button"
-                    className="certificate-card"
-                    onClick={() =>
-                      setPreview({
-                        ...certificate,
-                        detail: certificate.detail,
-                        kind: "certificate",
-                      })
-                    }
-                    aria-label={`Preview ${certificate.title} sample certificate`}
-                  >
-                    <img
-                      src={certificate.image}
-                      alt={certificate.alt}
-                      loading="lazy"
-                    />
-                    <span>
-                      <strong>{certificate.title}</strong>
-                      <small>{certificate.detail} · sample</small>
-                    </span>
-                  </button>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+              <Swiper
+                className="about-swiper certificate-swiper"
+                modules={[Autoplay, Pagination, Navigation]}
+                slidesPerView={1}
+                spaceBetween={18}
+                loop
+                autoplay={
+                  reducedMotion
+                    ? false
+                    : {
+                        delay: 5000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                      }
+                }
+                pagination={{ clickable: true }}
+                navigation
+                onSwiper={certificatesSwiper.handleSwiperInit}
+                onSlideChange={certificatesSwiper.handleSlideChange}
+                aria-label="Certifications and statutory compliance certificates"
+                breakpoints={{
+                  640: { slidesPerView: 2 },
+                  1024: { slidesPerView: 3 },
+                }}
+              >
+                {CERTIFICATES.map((certificate) => (
+                  <SwiperSlide key={certificate.id}>
+                    <button
+                      type="button"
+                      className="certificate-card"
+                      onClick={() =>
+                        setPreview({
+                          ...certificate,
+                          detail: certificate.detail,
+                          kind: "certificate",
+                        })
+                      }
+                      aria-label={`Preview ${certificate.title} sample certificate`}
+                    >
+                      <img
+                        src={certificate.image}
+                        alt={certificate.alt}
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                      />
+                      <span>
+                        <strong>{certificate.title}</strong>
+                        <small>{certificate.detail} · sample</small>
+                      </span>
+                    </button>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
           </div>
         </RevealOnScroll>
 
