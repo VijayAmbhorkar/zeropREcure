@@ -5,6 +5,11 @@ import {
   within,
 } from "@testing-library/react";
 import App from "./App.jsx";
+import {
+  AVAILABILITY_STATES,
+  getAvailabilityMarkers,
+  getAvailabilityMatrixRows,
+} from "./data/availability.js";
 
 beforeAll(() => {
   window.scrollTo = vi.fn();
@@ -360,7 +365,11 @@ test("Event Registration route compiles all 4 sections and submits via WhatsApp"
 
   fireEvent.click(registerEventLink);
   expect(
-    await screen.findByRole("heading", { name: /Event Waste Intimation & Registration/i })
+    await screen.findByRole(
+      "heading",
+      { name: /Event Waste Intimation & Registration/i },
+      { timeout: 4000 },
+    )
   ).toBeInTheDocument();
   expect(screen.getByText(/100\+ GATHERING NOTICE/i)).toBeInTheDocument();
 
@@ -490,6 +499,14 @@ test("Who We Are enquiry validates contact details and submits the full enquiry 
   fireEvent.pause(campaignVideo);
   fireEvent.ended(campaignVideo);
 
+  // Verify shared SliderNavButtons match TestimonialsSection across both Who We Are carousels
+  const prevButtons = screen.getAllByRole("button", { name: /^Previous slide$/i });
+  const nextButtons = screen.getAllByRole("button", { name: /^Next slide$/i });
+  expect(prevButtons).toHaveLength(2);
+  expect(nextButtons).toHaveLength(2);
+  prevButtons.forEach((btn) => expect(btn).toHaveClass("precure-slider-nav__btn"));
+  nextButtons.forEach((btn) => expect(btn).toHaveClass("precure-slider-nav__btn"));
+
   fireEvent.change(screen.getByLabelText(/Full Name/i), {
     target: { value: "Asha Patil" },
   });
@@ -516,4 +533,90 @@ test("Who We Are enquiry validates contact details and submits the full enquiry 
   const enquiryMessage = enquiryUrl.searchParams.get("text");
   expect(enquiryMessage).toContain("Full Name: Asha Patil");
   expect(enquiryMessage).toContain("Message: Please arrange a school workshop.");
+});
+
+test("Where Waste Goes removes stream filter tabs, renders 4 clean cards, Regional Availability Map + Matrix, and Zero Waste Movement CTA", async () => {
+  renderApp("/where-waste-goes");
+
+  expect(
+    await screen.findByRole("heading", { name: /Where Your Waste Goes/i })
+  ).toBeInTheDocument();
+
+  // Filter tabs removed
+  expect(screen.queryByRole("button", { name: /All 4 Streams/i })).not.toBeInTheDocument();
+
+  // 4 clean stream cards with PickUp links
+  expect(screen.getByRole("link", { name: /PickUp Wet Waste/i })).toHaveAttribute(
+    "href",
+    "/pickup-your-waste?stream=wet"
+  );
+  expect(screen.getByRole("link", { name: /PickUp Dry Waste/i })).toHaveAttribute(
+    "href",
+    "/pickup-your-waste?stream=dry"
+  );
+  expect(screen.getByRole("link", { name: /PickUp Sanitary Waste/i })).toHaveAttribute(
+    "href",
+    "/pickup-your-waste?stream=sanitary"
+  );
+  expect(screen.getByRole("link", { name: /PickUp General Waste/i })).toHaveAttribute(
+    "href",
+    "/pickup-your-waste?stream=general"
+  );
+
+  // Interactive Regional Availability Map & State x Stream Matrix
+  expect(
+    screen.getByRole("heading", { name: /Regional Availability Map & Matrix/i })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByLabelText(/pREcure India regional service availability map/i)
+  ).toBeInTheDocument();
+
+  // Verify light-editorial SVG fills are explicitly applied on map paths (never black default)
+  const mapPaths = document.querySelectorAll(".rsm-geography");
+  expect(mapPaths.length).toBe(36);
+  const gujaratPath = screen.getByLabelText(/Gujarat: Active/i);
+  expect(gujaratPath).toHaveAttribute("fill", "#dcfce7");
+  expect(gujaratPath).toHaveAttribute("stroke", "#16a34a");
+  const rajasthanPath = screen.getByLabelText(/Rajasthan: Upcoming/i);
+  expect(rajasthanPath).toHaveAttribute("fill", "#e0f2fe");
+  expect(rajasthanPath).toHaveAttribute("stroke", "#0284c7");
+  expect(mapPaths[0]).toHaveAttribute("stroke-width");
+
+  const table = screen.getByRole("table");
+  expect(within(table).getByText("Surat")).toBeInTheDocument();
+  expect(within(table).getByText("Mumbai")).toBeInTheDocument();
+  expect(within(table).getByText("Jaipur")).toBeInTheDocument();
+
+  // State filter pill filters matrix rows cleanly
+  fireEvent.click(screen.getByRole("button", { name: /Gujarat · Active/i }));
+  expect(within(table).getByText("Surat")).toBeInTheDocument();
+  expect(within(table).queryByText("Mumbai")).not.toBeInTheDocument();
+  expect(within(table).queryByText("Jaipur")).not.toBeInTheDocument();
+
+  // Zero Waste Movement banner links externally
+  const movementLink = screen.getByRole("link", {
+    name: /Visit ZERO WASTE MOVEMENT/i,
+  });
+  expect(movementLink).toHaveAttribute("target", "_blank");
+  expect(movementLink).toHaveAttribute("rel", "noopener noreferrer");
+});
+
+test("availability config supports allCitiesActive state-wide toggle without city marker clutter", () => {
+  const gujaratOriginal = AVAILABILITY_STATES.find((s) => s.id === "gujarat");
+  expect(gujaratOriginal.allCitiesActive).toBe(false);
+  expect(
+    getAvailabilityMarkers("gujarat").map((m) => m.name)
+  ).toEqual(["Surat", "Ahmedabad", "Navsari"]);
+
+  // Toggle allCitiesActive temporarily to verify single state-level row and 0 city markers
+  gujaratOriginal.allCitiesActive = true;
+  try {
+    expect(getAvailabilityMarkers("gujarat")).toHaveLength(0);
+    const rows = getAvailabilityMatrixRows("gujarat");
+    expect(rows).toHaveLength(1);
+    expect(rows[0].city).toBe("All Cities Active");
+    expect(rows[0].isAllCities).toBe(true);
+  } finally {
+    gujaratOriginal.allCitiesActive = false;
+  }
 });

@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useSmartSwiperAutoplay({ reducedMotion = false } = {}) {
   const swiperRef = useRef(null);
+  const [swiperInstance, setSwiperInstance] = useState(null);
+  const [prevEl, setPrevEl] = useState(null);
+  const [nextEl, setNextEl] = useState(null);
   const containerRef = useRef(null);
   const isHoveredRef = useRef(false);
   const isVideoPlayingRef = useRef(false);
@@ -36,7 +39,22 @@ export function useSmartSwiperAutoplay({ reducedMotion = false } = {}) {
 
   const handleSwiperInit = useCallback((swiper) => {
     swiperRef.current = swiper;
+    setSwiperInstance(swiper);
   }, []);
+
+  useEffect(() => {
+    if (!swiperInstance || !prevEl || !nextEl) return;
+    if (
+      swiperInstance.params.navigation &&
+      typeof swiperInstance.params.navigation !== "boolean"
+    ) {
+      swiperInstance.params.navigation.prevEl = prevEl;
+      swiperInstance.params.navigation.nextEl = nextEl;
+    }
+    swiperInstance.navigation?.destroy?.();
+    swiperInstance.navigation?.init?.();
+    swiperInstance.navigation?.update?.();
+  }, [swiperInstance, prevEl, nextEl]);
 
   const handleSlideChange = useCallback(() => {
     pauseAllVideos();
@@ -84,6 +102,10 @@ export function useSmartSwiperAutoplay({ reducedMotion = false } = {}) {
 
   return {
     containerRef,
+    prevEl,
+    nextEl,
+    setPrevEl,
+    setNextEl,
     handleSwiperInit,
     handleSlideChange,
     handleVideoPlay,

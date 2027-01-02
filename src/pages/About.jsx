@@ -8,6 +8,7 @@ import "swiper/css/pagination";
 import PageMeta from "../components/common/PageMeta";
 import Icon from "../components/common/Icon";
 import RevealOnScroll from "../components/common/RevealOnScroll";
+import SliderNavButtons from "../components/common/SliderNavButtons";
 import { useSmartSwiperAutoplay } from "../hooks/useSmartSwiperAutoplay";
 import aboutHeroPhoto from "../assets/images/pickup/dispatch-proof.jpg";
 import { AWARDS } from "../data/awards";
@@ -30,6 +31,18 @@ const FAQ_SCHEMA = {
     name: faq.question,
     acceptedAnswer: { "@type": "Answer", text: faq.answer },
   })),
+};
+
+const ABOUT_SERVICE_SCHEMA = {
+  "@type": "Service",
+  name: "pREcure Four-Stream Waste Segregation & School Outreach",
+  serviceType: "Waste Segregation, Doorstep QR Collection & Community Campaigns",
+  provider: {
+    "@type": "Organization",
+    name: BRAND_INFO.legalName,
+    alternateName: BRAND_INFO.shortName,
+  },
+  areaServed: BRAND_INFO.region,
 };
 
 function PreviewModal({ item, onClose }) {
@@ -119,7 +132,7 @@ export default function About() {
         title="Who We Are | pREcure — Surat, Gujarat"
         description="Meet pREcure in Surat, Gujarat. Learn about four-stream segregation, community campaigns, compliance, and responsible waste recovery."
         canonicalPath={ROUTES.ABOUT}
-        structuredData={[FAQ_SCHEMA]}
+        structuredData={[ABOUT_SERVICE_SCHEMA, FAQ_SCHEMA]}
       />
 
       <div className="about-page">
@@ -216,14 +229,22 @@ export default function About() {
           aria-labelledby="campaigns-heading"
         >
           <div className="container">
-            <div className="about-section__heading">
-              <h2 id="campaigns-heading">
-                School Campaigns &amp; Community Outreach
-              </h2>
-              <p>
-                Practical learning, shared across institutions, schools, and
-                urban neighborhoods.
-              </p>
+            <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-2 mb-3">
+              <div className="about-section__heading mb-0">
+                <h2 id="campaigns-heading">
+                  School Campaigns &amp; Community Outreach
+                </h2>
+                <p>
+                  Practical learning, shared across institutions, schools, and
+                  urban neighborhoods.
+                </p>
+              </div>
+              <SliderNavButtons
+                onPrevRef={campaignsSwiper.setPrevEl}
+                onNextRef={campaignsSwiper.setNextEl}
+                prevLabel="Previous slide"
+                nextLabel="Next slide"
+              />
             </div>
             <div
               ref={campaignsSwiper.containerRef}
@@ -246,7 +267,19 @@ export default function About() {
                       }
                 }
                 pagination={{ clickable: true }}
-                navigation
+                navigation={{
+                  prevEl: campaignsSwiper.prevEl,
+                  nextEl: campaignsSwiper.nextEl,
+                }}
+                onBeforeInit={(swiper) => {
+                  if (
+                    swiper.params.navigation &&
+                    typeof swiper.params.navigation !== "boolean"
+                  ) {
+                    swiper.params.navigation.prevEl = campaignsSwiper.prevEl;
+                    swiper.params.navigation.nextEl = campaignsSwiper.nextEl;
+                  }
+                }}
                 onSwiper={campaignsSwiper.handleSwiperInit}
                 onSlideChange={campaignsSwiper.handleSlideChange}
                 aria-label="School campaigns and community outreach"
@@ -343,14 +376,22 @@ export default function About() {
           aria-labelledby="certificates-heading"
         >
           <div className="container">
-            <div className="about-section__heading">
-              <h2 id="certificates-heading">
-                Certifications &amp; Statutory Compliance
-              </h2>
-              <p>
-                Sample document designs for preview; replace with verified,
-                current certificates.
-              </p>
+            <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-2 mb-3">
+              <div className="about-section__heading mb-0">
+                <h2 id="certificates-heading">
+                  Certifications &amp; Statutory Compliance
+                </h2>
+                <p>
+                  Sample document designs for preview; replace with verified,
+                  current certificates.
+                </p>
+              </div>
+              <SliderNavButtons
+                onPrevRef={certificatesSwiper.setPrevEl}
+                onNextRef={certificatesSwiper.setNextEl}
+                prevLabel="Previous slide"
+                nextLabel="Next slide"
+              />
             </div>
             <div
               ref={certificatesSwiper.containerRef}
@@ -373,7 +414,19 @@ export default function About() {
                       }
                 }
                 pagination={{ clickable: true }}
-                navigation
+                navigation={{
+                  prevEl: certificatesSwiper.prevEl,
+                  nextEl: certificatesSwiper.nextEl,
+                }}
+                onBeforeInit={(swiper) => {
+                  if (
+                    swiper.params.navigation &&
+                    typeof swiper.params.navigation !== "boolean"
+                  ) {
+                    swiper.params.navigation.prevEl = certificatesSwiper.prevEl;
+                    swiper.params.navigation.nextEl = certificatesSwiper.nextEl;
+                  }
+                }}
                 onSwiper={certificatesSwiper.handleSwiperInit}
                 onSlideChange={certificatesSwiper.handleSlideChange}
                 aria-label="Certifications and statutory compliance certificates"

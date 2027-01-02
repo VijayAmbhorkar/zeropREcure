@@ -294,9 +294,38 @@ select {
 .precure-footer__map {
   display: block;
   width: 100%;
-  height: clamp(180px, 18vw, 220px);
+  height: clamp(180px, 18vw, 200px);
   border: 0;
   border-radius: var(--precure-radius-sm);
+}
+
+/* Shared Swiper Slider Navigation Buttons */
+.precure-slider-nav__btn,
+.testimonials-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--precure-border);
+  background-color: #ffffff;
+  color: var(--color-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--precure-shadow-sm);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.precure-slider-nav__btn:hover,
+.precure-slider-nav__btn:focus-visible,
+.testimonials-nav-btn:hover,
+.testimonials-nav-btn:focus-visible {
+  background-color: var(--color-wet);
+  border-color: var(--color-wet);
+  color: #ffffff;
+  outline: none;
 }
 
 /* ========================================

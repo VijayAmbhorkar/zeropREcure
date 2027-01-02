@@ -15,6 +15,7 @@ import "./styles/wasteTransformation.css";
 import "./styles/policyCompliance.css";
 import "./styles/pickup.css";
 import "./styles/eventRegistration.css";
+import "./styles/whereWasteGoes.css";
 import "./styles/responsive.css";
 import App from "./App.jsx";
 

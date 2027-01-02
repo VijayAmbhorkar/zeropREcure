@@ -153,24 +153,6 @@
   padding: 0.2rem 0.15rem 2.5rem;
 }
 
-.about-swiper .swiper-button-prev,
-.about-swiper .swiper-button-next {
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--precure-border);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--precure-charcoal);
-  box-shadow: var(--precure-shadow-sm);
-  z-index: 5;
-}
-
-.about-swiper .swiper-button-prev::after,
-.about-swiper .swiper-button-next::after {
-  font-size: var(--fs-caption);
-  font-weight: 800;
-}
-
 .about-swiper .swiper-pagination-bullet-active {
   background: var(--color-wet);
 }
@@ -516,11 +498,6 @@
   .enquiry-form__error,
   .enquiry-form__submit {
     grid-column: auto;
-  }
-
-  .about-swiper .swiper-button-prev,
-  .about-swiper .swiper-button-next {
-    display: none;
   }
 }
 

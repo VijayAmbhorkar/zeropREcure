@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -6,10 +6,9 @@ import "swiper/css/pagination";
 import { COMMUNITY_TESTIMONIALS } from "../../data/siteConfig";
 import { useSmartSwiperAutoplay } from "../../hooks/useSmartSwiperAutoplay";
 import Icon from "../common/Icon";
+import SliderNavButtons from "../common/SliderNavButtons";
 
 export default function TestimonialsSection() {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
   const [reducedMotion] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -19,6 +18,10 @@ export default function TestimonialsSection() {
 
   const {
     containerRef,
+    prevEl,
+    nextEl,
+    setPrevEl,
+    setNextEl,
     handleSwiperInit,
     handleSlideChange,
     handlePointerEnter,
@@ -43,26 +46,12 @@ export default function TestimonialsSection() {
             </p>
           </div>
 
-          <div className="d-flex align-items-center gap-2">
-            <button
-              ref={prevRef}
-              type="button"
-              className="testimonials-nav-btn"
-              aria-label="Previous testimonial"
-              data-cursor="link"
-            >
-              <Icon name="chevron-left" />
-            </button>
-            <button
-              ref={nextRef}
-              type="button"
-              className="testimonials-nav-btn"
-              aria-label="Next testimonial"
-              data-cursor="link"
-            >
-              <Icon name="chevron-right" />
-            </button>
-          </div>
+          <SliderNavButtons
+            onPrevRef={setPrevEl}
+            onNextRef={setNextEl}
+            prevLabel="Previous testimonial"
+            nextLabel="Next testimonial"
+          />
         </div>
 
         <div
@@ -87,14 +76,11 @@ export default function TestimonialsSection() {
                   }
             }
             pagination={{ clickable: true }}
-            navigation={{
-              prevEl: prevRef.current,
-              nextEl: nextRef.current,
-            }}
+            navigation={{ prevEl, nextEl }}
             onBeforeInit={(swiper) => {
               if (swiper.params.navigation && typeof swiper.params.navigation !== "boolean") {
-                swiper.params.navigation.prevEl = prevRef.current;
-                swiper.params.navigation.nextEl = nextRef.current;
+                swiper.params.navigation.prevEl = prevEl;
+                swiper.params.navigation.nextEl = nextEl;
               }
             }}
             onSwiper={handleSwiperInit}
@@ -129,9 +115,7 @@ export default function TestimonialsSection() {
                       </div>
                     </div>
 
-                    <div
-                      className="d-flex align-items-center justify-content-between gap-2 mb-3"
-                    >
+                    <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
                       <div
                         className="testimonial-stars"
                         aria-label={`${item.rating} out of 5 green stars`}
